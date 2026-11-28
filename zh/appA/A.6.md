@@ -112,6 +112,10 @@ $$
 
 为了更快，超前进位需要在更高层次上进行。为了实现 4 位加法器的超前进位，传播和生成信号也需要在这个更高层次上进行。以下是四个 4 位加法器块：
 
+$$
+\begin{aligned} P0 &= p3 \cdot p2 \cdot p1 \cdot p0 \\ P1 &= p7 \cdot p6 \cdot p5 \cdot p4 \\ P2 &= p11 \cdot p10 \cdot p9 \cdot p8 \\ P3 &= p15 \cdot p14 \cdot p13 \cdot p12\end{aligned}
+$$
+
 也就是说，只有当这一组中每一位都传播进位时，用于 4 位抽象（Pi）的“超级”传播信号(Pi) 才为真。
 
 对于“超级”生成信号(Gi)，只关心 4 位组的最高有效位是否有进位。如果最高有效位的（进位）生成为真，则上述情况显然会发生；如果之前的（进位）生成为真且所有中间传播（包括最高有效位的传播）也都为真，上述情况也会发生：
@@ -134,7 +138,7 @@ $$
 \begin{aligned}\mathrm{C}1 &= \mathrm{G}0 + (\mathrm{P}0 \cdot \mathrm{c}0) \\\mathrm{C}2 &= \mathrm{G}1 + (\mathrm{P}1 \cdot \mathrm{G}0) + (\mathrm{P}1 \cdot \mathrm{P}0 \cdot \mathrm{c}0) \\\mathrm{C}3 &= \mathrm{G}2 + (\mathrm{P}2 \cdot \mathrm{G}1) + (\mathrm{P}2 \cdot \mathrm{P}1 \cdot \mathrm{G}0) + (\mathrm{P}2 \cdot \mathrm{P}1 \cdot \mathrm{P}0 \cdot \mathrm{c}0) \\\mathrm{C}4 &= \mathrm{G}3 + (\mathrm{P}3 \cdot \mathrm{G}2) + (\mathrm{P}3 \cdot \mathrm{P}2 \cdot \mathrm{G}1) + (\mathrm{P}3 \cdot \mathrm{P}2 \cdot \mathrm{P}1 \cdot \mathrm{G}0) \\&\quad + (\mathrm{P}3 \cdot \mathrm{P}2 \cdot \mathrm{P}1 \cdot \mathrm{P}0 \cdot \mathrm{c}0)\end{aligned}
 $$
 
-![](/figures/zh/appA/page_471_image_4.jpg)
+![](/figures/zh/appA/page_471_image_4.svg)
 
 <div class="figure-caption" id="fig-a-6-3">
 

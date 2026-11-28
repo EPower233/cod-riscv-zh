@@ -38,7 +38,7 @@ The evolution of the instruction set can be seen in the registers of the 80 × 8
 
 <div class="figure-caption" id="fig-d-30">
 
-FIGURE D.30 The 80×86 has evolved over time, and so has its register set.** The original set is shown in black and the extended set in gray. The 8086 divided the first four registers in half so that they could be used either as one 16-bit register or as two 8-bit registers. Starting with the 80386, the top eight registers were extended to 32 bits and could also be used as general-purpose registers. The floating-point registers on the bottom are 80 bits wide, and although they look like regular registers they are not. They implement a stack, with the top of stack pointed to by the status register. One operand must be the top of stack, and the other can be any of the other seven registers below the top of stack.
+FIGURE D.30 The 80×86 has evolved over time, and so has its register set. The original set is shown in black and the extended set in gray. The 8086 divided the first four registers in half so that they could be used either as one 16-bit register or as two 8-bit registers. Starting with the 80386, the top eight registers were extended to 32 bits and could also be used as general-purpose registers. The floating-point registers on the bottom are 80 bits wide, and although they look like regular registers they are not. They implement a stack, with the top of stack pointed to by the status register. One operand must be the top of stack, and the other can be any of the other seven registers below the top of stack.
 
 </div>
 
@@ -231,7 +231,7 @@ Figure D.35 shows some of the 60 floating-point operations. We use the curly bra
 
 <div class="figure-caption" id="fig-d-35">
 
-FIGURE D.35 The floating-point instructions of the 80×86.** The first column shows the data transfer instructions, which move data to memory or to one of the registers below the top of the stack. The last three operations push constants on the stack: pi, 1.0, and 0.0. The second column contains the arithmetic operations described above. Note that the last three operate only on the top of stack. The third column is the compare instructions. Since there are no special floating-point branch instructions, the result of the compare must be transferred to the integer CPU via the FSTSW instruction, either into the AX register or into memory, followed by an SAHF instruction to set the condition codes. The floating-point comparison can then be tested using integer branch instructions. The final column gives the higher-level floating-point operations.
+FIGURE D.35 The floating-point instructions of the 80×86. The first column shows the data transfer instructions, which move data to memory or to one of the registers below the top of the stack. The last three operations push constants on the stack: pi, 1.0, and 0.0. The second column contains the arithmetic operations described above. Note that the last three operate only on the top of stack. The third column is the compare instructions. Since there are no special floating-point branch instructions, the result of the compare must be transferred to the integer CPU via the FSTSW instruction, either into the AX register or into memory, followed by an SAHF instruction to set the condition codes. The floating-point comparison can then be tested using integer branch instructions. The final column gives the higher-level floating-point operations.
 
 </div>
 
@@ -287,43 +287,53 @@ Figure D.37 shows the instruction format for several of the example instructions
 
 The floating-point instructions are encoded in the escape opcode of the 8086 and the post byte address specifier. The memory operations reserve 2 bits to decide whether the operand is a 32- or 64-bit real or a 16- or 32-bit integer. Those same 2 bits are used
 
-e. ADD AX, #6765
-
-b. CALLF
+a. JE PC + displacement
 
 | 4 | 4 | 8 |
 | --- | --- | --- |
 | JE | Condition | Displacement |
 
-a. JE PC + displacement
+b. CALLF
 
 | 8 | 16 | 16 |
 | --- | --- | --- |
 | CALLF | Offset | Segment number |
 
+c. MOV BX, [DI + 45]
+
 | 6 | 2 | 8 | 8 |
 | --- | --- | --- | --- |
 | MOV | d/w | r-m postbyte | Displacement |
 
-c. MOV BX, [DI + 45]
-
-![](/figures/en/appCD/page_1068_image_9.jpg)
-
 d. PUSH SI
 
-![](/figures/en/appCD/page_1068_image_11.jpg)
+| 5 | 3 |
+| --- | --- |
+| PUSH | Reg |
 
-![](/figures/en/appCD/page_1068_image_12.jpg)
+e. ADD AX, #6765
+
+| 4 | 3 | 1 | 16 |
+| --- | --- | --- | --- |
+| ADD | Reg | w | Constant |
 
 f. SHL BX, 1
+
+| 6 | 2 | 8 |
+| --- | --- | --- |
+| SHL | v/w | r-r postbyte |
+
+g. TEST DX, #42
 
 | 7 | 1 | 8 | 8 |
 | --- | --- | --- | --- |
 | TEST | w | Postbyte | Immediate |
 
-g. TEST DX, #42
+<div class="figure-caption" id="fig-d-37">
 
-**FIGURE D.37 Typical 8086 instruction formats**. The encoding of the postbyte is shown in Figure D.38. Many instructions contain the 1-bit field w, which says whether the operation is a byte or a word. Fields of the form v/w or d/w are a d-field or v-field followed by the w-field. The d-field in MOV is used in instructions that may move to or from memory and shows the direction of the move. The field v in the SHL instruction indicates a variable-length shift; variable-length shifts use a register to hold the shift count. The ADD instruction shows a typical optimized short encoding usable only when the first operand is AX. Overall instructions may vary from 1 to 6 bytes in length.
+FIGURE D.37 Typical 8086 instruction formats. The encoding of the postbyte is shown in Figure D.38. Many instructions contain the 1-bit field w, which says whether the operation is a byte or a word. Fields of the form v/w or d/w are a d-field or v-field followed by the w-field. The d-field in MOV is used in instructions that may move to or from memory and shows the direction of the move. The field v in the SHL instruction indicates a variable-length shift; variable-length shifts use a register to hold the shift count. The ADD instruction shows a typical optimized short encoding usable only when the first operand is AX. Overall instructions may vary from 1 to 6 bytes in length.
+
+</div>
 
 in versions that do not access memory to decide whether the stack should be popped after the operation and whether the top of stack or a lower register should get the result.
 
