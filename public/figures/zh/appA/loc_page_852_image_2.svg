@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="724.1" height="189.5" viewBox="0 0 291.98667 76.39418">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    }
+  }
+  use:not([fill]), text:not([fill]) { fill: var(--fg); }
+</style>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-79.50679,588.07797)" d="M79.5068 511.68385H371.49348V588.078H79.5068Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-79.50679,588.07797)" d="M0 0H540V666H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-79.50679,588.07797)" d="M85.505 517.684H365.49403V585H85.505Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-79.50679,588.07797)" d="M85.505 517.684H365.493V585H85.505Z"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,-79.50679,588.07797)" d="M85.505 517.684H365.49403V585H85.505Z"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,-25.50679,-21.098145)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H450"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<g clip-path="url(#clip_3)">
+
+</g>
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,15.9887089,21.578064)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H44.011V18H224.011V0H269.998M-.989-45H116.01V-27H179.011V-45H269.011M179.011-9V-18M224.011-9V-18M44.011-9V-18"/>
+</g>
+<path transform="matrix(1,0,0,-1,64.235309,35.14447)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H126.531"/>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,192.24102,34.503725)" d="M0 0C-1.034 .312-1.705 .6-2.534 .932V-2.221C-2.237-2.08-1.034-1.6 0-1.288 1.106-.954 2.109-.726 2.759-.644 2.109-.562 1.106-.334 0 0" fill="var(--fg)"/>
+<path transform="matrix(1,0,0,-1,62.759309,35.784975)" d="M0 0C1.033-.312 1.705-.6 2.534-.932V2.221C2.237 2.08 1.033 1.6 0 1.288-1.106 .954-2.109 .726-2.759 .644-2.109 .562-1.106 .334 0 0" fill="var(--fg)"/>
+<path transform="matrix(1,0,0,-1,199.235,35.14447)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H36.53"/>
+<path transform="matrix(1,0,0,-1,237.24102,34.503725)" d="M0 0C-1.034 .312-1.705 .6-2.534 .932V-2.221C-2.237-2.08-1.034-1.6 0-1.288 1.106-.954 2.109-.726 2.759-.644 2.109-.562 1.106-.334 0 0" fill="var(--fg)"/>
+<path transform="matrix(1,0,0,-1,197.76,35.784975)" d="M0 0C1.033-.312 1.705-.6 2.533-.932V2.221C2.236 2.08 1.033 1.6 0 1.288-1.107 .954-2.11 .726-2.76 .644-2.11 .562-1.107 .334 0 0" fill="var(--fg)"/>
+</g>
+
+<path transform="matrix(1,0,0,-1,-25.50679,78.63196)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H343"/>
+
+
+
+
+
+
+
+
+
+
+</g>
+</g>
+
+<text x="8.89" y="23.57" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">D</text>
+<text x="8.89" y="68.57" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">C</text>
+<text x="128.33" y="29.13" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">建立时间</text>
+<text x="217.58" y="29.15" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">保持时间</text>
+</svg>

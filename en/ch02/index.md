@@ -1,0 +1,32 @@
+# Chapter 2 Instructions: Language of the Computer
+
+## The Five Classic Components of a Computer
+
+![](/figures/en/ch02/page_102_image_2.jpg)
+
+- [2.1 Introduction](2.1.md)
+- [2.2 Operations of the Computer Hardware](2.2.md)
+- [2.3 Operands of the Computer Hardware](2.3.md)
+- [2.4 Signed and Unsigned Numbers](2.4.md)
+- [2.5 Representing Instructions in the Computer](2.5.md)
+- [2.6 Logical Operations](2.6.md)
+- [2.7 Instructions for Making Decisions](2.7.md)
+- [2.8 Supporting Procedures in Computer Hardware](2.8.md)
+- [2.9 Communicating with People](2.9.md)
+- [2.10 RISC-V Addressing for Wide Immediates and Addresses](2.10.md)
+- [2.11 Parallelism and Instructions: Synchronization](2.11.md)
+- [2.12 Translating and Starting a Program](2.12.md)
+- [2.13 A C Sort Example to Put it All Together](2.13.md)
+- [2.14 Arrays versus Pointers](2.14.md)
+- [2.15 Advanced Material: Compiling C and Interpreting Java](2.15.md)
+- [2.16 Real Stuff: MIPS Instructions](2.16.md)
+- [2.17 Real Stuff: ARMv7 (32-bit) Instructions](2.17.md)
+- [2.18 Real Stuff: ARMv8 (64-bit) Instructions](2.18.md)
+- [2.19 Real Stuff: x86 Instructions](2.19.md)
+- [2.20 Real Stuff: The Rest of the RISC-V Instruction Set](2.20.md)
+- [2.21 Going Faster: Matrix Multiply in C](2.21.md)
+- [2.22 Fallacies and Pitfalls](2.22.md)
+- [2.23 Concluding Remarks](2.23.md)
+- [2.24 Historical Perspective and Further Reading](2.24.md)
+- [2.25 Self-Study](2.25.md)
+- [2.26 Exercises](2.26.md)

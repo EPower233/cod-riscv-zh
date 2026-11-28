@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="476.1" height="123.3" viewBox="0 0 191.96298 49.73286">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    }
+  }
+  use:not([fill]), text:not([fill]) { fill: var(--fg); }
+</style>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" d="M218.5185 121.42914H410.48149V171.16199H218.5185Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" d="M0 0H540V666H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" d="M224.143 127.054H404.85603V169.377H224.143Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" d="M224.143 127.054H404.85603V169.377H224.143Z"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,-182.51851,-438.0141)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H450"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<path transform="matrix(1,0,0,-1,-75.51851,52.911989)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H343"/>
+
+
+
+
+
+
+
+
+
+
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,169.52498,17.958893)" d="M0 0C0-8.793-19.233-15.922-42.96-15.922-66.685-15.922-85.919-8.793-85.919 0-85.919 8.794-66.685 15.923-42.96 15.923-19.233 15.923 0 8.794 0 0" fill="var(--bg-surface)"/>
+<path transform="matrix(1,0,0,-1,169.52498,17.958893)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0C0-8.793-19.233-15.922-42.96-15.922-66.685-15.922-85.919-8.793-85.919 0-85.919 8.794-66.685 15.923-42.96 15.923-19.233 15.923 0 8.794 0 0Z"/>
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" d="M281.453 141.332H245.19101V165.075H281.453Z" fill="var(--bg-surface)"/>
+<path transform="matrix(1,0,0,-1,-218.51851,171.16199)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M281.453 141.332H245.19101V165.075H281.453Z"/>
+</g>
+
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,62.934099,17.95488)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H15.589"/>
+<path transform="matrix(1,0,0,-1,80.294879,17.186387)" d="M0 0C-1.24 .375-2.046 .72-3.041 1.119V-2.664C-2.685-2.495-1.24-1.92 0-1.545 1.327-1.145 2.53-.871 3.311-.772 2.53-.675 1.327-.4 0 0" fill="var(--fg)"/>
+<path transform="matrix(1,0,0,-1,169.52498,17.958893)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H16.438V-25.774H-163.525V.004H-147.935"/>
+<path transform="matrix(1,0,0,-1,23.36139,17.186387)" d="M0 0C-1.24 .375-2.046 .72-3.041 1.119V-2.664C-2.685-2.495-1.24-1.92 0-1.545 1.327-1.145 2.53-.871 3.311-.772 2.53-.675 1.327-.4 0 0" fill="var(--fg)"/>
+</g>
+</g>
+</g>
+
+<text x="44.78" y="16.03" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">状态</text>
+<text x="44.78" y="25.63" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">元素</text>
+<text x="126.56" y="20.43" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">组合逻辑</text>
+</svg>

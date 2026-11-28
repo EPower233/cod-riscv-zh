@@ -1,0 +1,684 @@
+[
+  {
+    "text": "Preface",
+    "link": "/en/preface/"
+  },
+  {
+    "text": "Chapter 1 Computer Abstractions and Technology",
+    "link": "/en/ch01/",
+    "items": [
+      {
+        "text": "1.1 Introduction",
+        "link": "/en/ch01/1.1"
+      },
+      {
+        "text": "1.2 Seven Great Ideas in Computer Architecture",
+        "link": "/en/ch01/1.2"
+      },
+      {
+        "text": "1.3 Below Your Program",
+        "link": "/en/ch01/1.3"
+      },
+      {
+        "text": "1.4 Under the Covers",
+        "link": "/en/ch01/1.4"
+      },
+      {
+        "text": "1.5 Technologies for Building Processors and Memory",
+        "link": "/en/ch01/1.5"
+      },
+      {
+        "text": "1.6 Performance",
+        "link": "/en/ch01/1.6"
+      },
+      {
+        "text": "1.7 The Power Wall",
+        "link": "/en/ch01/1.7"
+      },
+      {
+        "text": "1.8 The Sea Change: The Switch from Uniprocessors to Multiprocessors",
+        "link": "/en/ch01/1.8"
+      },
+      {
+        "text": "1.9 Real Stuff: Benchmarking the Intel Core i7",
+        "link": "/en/ch01/1.9"
+      },
+      {
+        "text": "1.10 Going Faster: Matrix Multiply in Python",
+        "link": "/en/ch01/1.10"
+      },
+      {
+        "text": "1.11 Fallacies and Pitfalls",
+        "link": "/en/ch01/1.11"
+      },
+      {
+        "text": "1.12 Concluding Remarks",
+        "link": "/en/ch01/1.12"
+      },
+      {
+        "text": "1.13 Historical Perspective and Further Reading",
+        "link": "/en/ch01/1.13"
+      },
+      {
+        "text": "1.14 Self-Study",
+        "link": "/en/ch01/1.14"
+      },
+      {
+        "text": "1.15 Exercises",
+        "link": "/en/ch01/1.15"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Chapter 2 Instructions: Language of the Computer",
+    "link": "/en/ch02/",
+    "items": [
+      {
+        "text": "2.1 Introduction",
+        "link": "/en/ch02/2.1"
+      },
+      {
+        "text": "2.2 Operations of the Computer Hardware",
+        "link": "/en/ch02/2.2"
+      },
+      {
+        "text": "2.3 Operands of the Computer Hardware",
+        "link": "/en/ch02/2.3"
+      },
+      {
+        "text": "2.4 Signed and Unsigned Numbers",
+        "link": "/en/ch02/2.4"
+      },
+      {
+        "text": "2.5 Representing Instructions in the Computer",
+        "link": "/en/ch02/2.5"
+      },
+      {
+        "text": "2.6 Logical Operations",
+        "link": "/en/ch02/2.6"
+      },
+      {
+        "text": "2.7 Instructions for Making Decisions",
+        "link": "/en/ch02/2.7"
+      },
+      {
+        "text": "2.8 Supporting Procedures in Computer Hardware",
+        "link": "/en/ch02/2.8"
+      },
+      {
+        "text": "2.9 Communicating with People",
+        "link": "/en/ch02/2.9"
+      },
+      {
+        "text": "2.10 RISC-V Addressing for Wide Immediates and Addresses",
+        "link": "/en/ch02/2.10"
+      },
+      {
+        "text": "2.11 Parallelism and Instructions: Synchronization",
+        "link": "/en/ch02/2.11"
+      },
+      {
+        "text": "2.12 Translating and Starting a Program",
+        "link": "/en/ch02/2.12"
+      },
+      {
+        "text": "2.13 A C Sort Example to Put it All Together",
+        "link": "/en/ch02/2.13"
+      },
+      {
+        "text": "2.14 Arrays versus Pointers",
+        "link": "/en/ch02/2.14"
+      },
+      {
+        "text": "2.15 Advanced Material: Compiling C and Interpreting Java",
+        "link": "/en/ch02/2.15"
+      },
+      {
+        "text": "2.16 Real Stuff: MIPS Instructions",
+        "link": "/en/ch02/2.16"
+      },
+      {
+        "text": "2.17 Real Stuff: ARMv7 (32-bit) Instructions",
+        "link": "/en/ch02/2.17"
+      },
+      {
+        "text": "2.18 Real Stuff: ARMv8 (64-bit) Instructions",
+        "link": "/en/ch02/2.18"
+      },
+      {
+        "text": "2.19 Real Stuff: x86 Instructions",
+        "link": "/en/ch02/2.19"
+      },
+      {
+        "text": "2.20 Real Stuff: The Rest of the RISC-V Instruction Set",
+        "link": "/en/ch02/2.20"
+      },
+      {
+        "text": "2.21 Going Faster: Matrix Multiply in C",
+        "link": "/en/ch02/2.21"
+      },
+      {
+        "text": "2.22 Fallacies and Pitfalls",
+        "link": "/en/ch02/2.22"
+      },
+      {
+        "text": "2.23 Concluding Remarks",
+        "link": "/en/ch02/2.23"
+      },
+      {
+        "text": "2.25 Self-Study",
+        "link": "/en/ch02/2.25"
+      },
+      {
+        "text": "2.26 Exercises",
+        "link": "/en/ch02/2.26"
+      },
+      {
+        "text": "2.24 Consider the following RISC-V loop:",
+        "link": "/en/ch02/2.24"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Chapter 3 Arithmetic for Computers",
+    "link": "/en/ch03/",
+    "items": [
+      {
+        "text": "3.1 Introduction",
+        "link": "/en/ch03/3.1"
+      },
+      {
+        "text": "3.2 Addition and Subtraction",
+        "link": "/en/ch03/3.2"
+      },
+      {
+        "text": "3.3 Multiplication",
+        "link": "/en/ch03/3.3"
+      },
+      {
+        "text": "3.4 Division",
+        "link": "/en/ch03/3.4"
+      },
+      {
+        "text": "3.5 Floating Point",
+        "link": "/en/ch03/3.5"
+      },
+      {
+        "text": "3.6 Parallelism and Computer Arithmetic: Subword Parallelism",
+        "link": "/en/ch03/3.6"
+      },
+      {
+        "text": "3.7 Real Stuff: Streaming SIMD Extensions and Advanced Vector Extensions in x86",
+        "link": "/en/ch03/3.7"
+      },
+      {
+        "text": "3.8 Going Faster: Subword Parallelism and Matrix Multiply",
+        "link": "/en/ch03/3.8"
+      },
+      {
+        "text": "3.9 Fallacies and Pitfalls",
+        "link": "/en/ch03/3.9"
+      },
+      {
+        "text": "3.10 Concluding Remarks",
+        "link": "/en/ch03/3.10"
+      },
+      {
+        "text": "3.11 Historical Perspective and Further Reading",
+        "link": "/en/ch03/3.11"
+      },
+      {
+        "text": "3.12 Self-Study",
+        "link": "/en/ch03/3.12"
+      },
+      {
+        "text": "3.13 Exercises",
+        "link": "/en/ch03/3.13"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Chapter 4 The Processor",
+    "link": "/en/ch04/",
+    "items": [
+      {
+        "text": "4.1 Introduction",
+        "link": "/en/ch04/4.1"
+      },
+      {
+        "text": "4.2 Logic Design Conventions",
+        "link": "/en/ch04/4.2"
+      },
+      {
+        "text": "4.3 Building a Datapath",
+        "link": "/en/ch04/4.3"
+      },
+      {
+        "text": "4.4 A Simple Implementation Scheme",
+        "link": "/en/ch04/4.4"
+      },
+      {
+        "text": "4.5 A Multicycle Implementation",
+        "link": "/en/ch04/4.5"
+      },
+      {
+        "text": "4.6 An Overview of Pipelining",
+        "link": "/en/ch04/4.6"
+      },
+      {
+        "text": "4.9 Control Hazards",
+        "link": "/en/ch04/4.9"
+      },
+      {
+        "text": "4.7 Pipelined Datapath and Control",
+        "link": "/en/ch04/4.7"
+      },
+      {
+        "text": "4.8 Data Hazards: Forwarding versus Stalling",
+        "link": "/en/ch04/4.8"
+      },
+      {
+        "text": "4.10 Exceptions",
+        "link": "/en/ch04/4.10"
+      },
+      {
+        "text": "4.11 Parallelism via Instructions",
+        "link": "/en/ch04/4.11"
+      },
+      {
+        "text": "4.12 Putting It All Together: The Intel Core i7 6700 and ARM Cortex-A53",
+        "link": "/en/ch04/4.12"
+      },
+      {
+        "text": "4.13 Going Faster: Instruction-Level Parallelism and Matrix Multiply",
+        "link": "/en/ch04/4.13"
+      },
+      {
+        "text": "4.14 Advanced Topic: An Introduction to Digital Design Using a Hardware Design Language to Describe and Model a Pipeline and More Pipelining Illustrations",
+        "link": "/en/ch04/4.14"
+      },
+      {
+        "text": "4.15 Fallacies and Pitfalls",
+        "link": "/en/ch04/4.15"
+      },
+      {
+        "text": "4.16 Concluding Remarks",
+        "link": "/en/ch04/4.16"
+      },
+      {
+        "text": "4.17 Historical Perspective and Further Reading",
+        "link": "/en/ch04/4.17"
+      },
+      {
+        "text": "4.18 Self-Study",
+        "link": "/en/ch04/4.18"
+      },
+      {
+        "text": "4.19 Exercises",
+        "link": "/en/ch04/4.19"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Chapter 5 Large and Fast: Exploiting Memory Hierarchy",
+    "link": "/en/ch05/",
+    "items": [
+      {
+        "text": "5.1 Introduction",
+        "link": "/en/ch05/5.1"
+      },
+      {
+        "text": "5.2 Memory Technologies",
+        "link": "/en/ch05/5.2"
+      },
+      {
+        "text": "5.3 The Basics of Caches",
+        "link": "/en/ch05/5.3"
+      },
+      {
+        "text": "5.4 Measuring and Improving Cache Performance",
+        "link": "/en/ch05/5.4"
+      },
+      {
+        "text": "5.5 Dependable Memory Hierarchy",
+        "link": "/en/ch05/5.5"
+      },
+      {
+        "text": "5.6 Virtual Machines",
+        "link": "/en/ch05/5.6"
+      },
+      {
+        "text": "5.7 Virtual Memory",
+        "link": "/en/ch05/5.7"
+      },
+      {
+        "text": "5.8 A Common Framework for Memory Hierarchy",
+        "link": "/en/ch05/5.8"
+      },
+      {
+        "text": "5.9 Using a Finite-State Machine to Control a Simple Cache",
+        "link": "/en/ch05/5.9"
+      },
+      {
+        "text": "5.10 Parallelism and Memory Hierarchy: Cache Coherence",
+        "link": "/en/ch05/5.10"
+      },
+      {
+        "text": "5.11 Parallelism and Memory Hierarchy: Redundant Arrays of Inexpensive Disks",
+        "link": "/en/ch05/5.11"
+      },
+      {
+        "text": "5.12 Advanced Material: Implementing Cache Controllers",
+        "link": "/en/ch05/5.12"
+      },
+      {
+        "text": "5.13 Real Stuff: The ARM Cortex-A8 and Intel Core i7 Memory Hierarchies",
+        "link": "/en/ch05/5.13"
+      },
+      {
+        "text": "5.14 Real Stuff: The Rest of the RISC-V System and Special Instructions",
+        "link": "/en/ch05/5.14"
+      },
+      {
+        "text": "5.15 Going Faster: Cache Blocking and MatrixMultiply",
+        "link": "/en/ch05/5.15"
+      },
+      {
+        "text": "5.16 Fallacies and Pitfalls",
+        "link": "/en/ch05/5.16"
+      },
+      {
+        "text": "5.17 Concluding Remarks",
+        "link": "/en/ch05/5.17"
+      },
+      {
+        "text": "5.18 Historical Perspective and Further Reading",
+        "link": "/en/ch05/5.18"
+      },
+      {
+        "text": "5.19 Self-Study",
+        "link": "/en/ch05/5.19"
+      },
+      {
+        "text": "5.20 Exercises",
+        "link": "/en/ch05/5.20"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Chapter 6 Parallel Processors from Client to Cloud",
+    "link": "/en/ch06/",
+    "items": [
+      {
+        "text": "6.1 Introduction",
+        "link": "/en/ch06/6.1"
+      },
+      {
+        "text": "6.2 The Difficulty of Creating Parallel Processing Programs",
+        "link": "/en/ch06/6.2"
+      },
+      {
+        "text": "6.3 SISD, MIMD, SIMD, SPMD, and Vector",
+        "link": "/en/ch06/6.3"
+      },
+      {
+        "text": "6.4 Hardware Multithreading",
+        "link": "/en/ch06/6.4"
+      },
+      {
+        "text": "6.5 Multicore and Other Shared Memory Multiprocessors",
+        "link": "/en/ch06/6.5"
+      },
+      {
+        "text": "6.6 Introduction to Graphics Processing Units",
+        "link": "/en/ch06/6.6"
+      },
+      {
+        "text": "6.7 Domain-Specific Architectures",
+        "link": "/en/ch06/6.7"
+      },
+      {
+        "text": "6.8 Clusters, Warehouse Scale Computers,and Other Message-Passing Multiprocessors",
+        "link": "/en/ch06/6.8"
+      },
+      {
+        "text": "6.9 Introduction to Multiprocessor Network Topologies",
+        "link": "/en/ch06/6.9"
+      },
+      {
+        "text": "6.10 Communicating to the Outside World: Cluster Networking",
+        "link": "/en/ch06/6.10"
+      },
+      {
+        "text": "6.11 Multiprocessor Benchmarks andPerformance Models",
+        "link": "/en/ch06/6.11"
+      },
+      {
+        "text": "6.12 Real Stuff: Benchmarking the Google TPUv3 Supercomputer and an NVIDIA Volta GPU Cluster",
+        "link": "/en/ch06/6.12"
+      },
+      {
+        "text": "6.13 Going Faster: Multiple Processors and Matrix Multiply",
+        "link": "/en/ch06/6.13"
+      },
+      {
+        "text": "6.14 Fallacies and Pitfalls",
+        "link": "/en/ch06/6.14"
+      },
+      {
+        "text": "6.15 Concluding Remarks",
+        "link": "/en/ch06/6.15"
+      },
+      {
+        "text": "6.16 Historical Perspective and Further Reading",
+        "link": "/en/ch06/6.16"
+      },
+      {
+        "text": "6.17 Self-Study",
+        "link": "/en/ch06/6.17"
+      },
+      {
+        "text": "6.18 Exercises",
+        "link": "/en/ch06/6.18"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Appendix A The Basics of Logic Design",
+    "link": "/en/appA/",
+    "items": [
+      {
+        "text": "A.1 Introduction",
+        "link": "/en/appA/A.1"
+      },
+      {
+        "text": "A.2 Gates, Truth Tables, and Logic Equations",
+        "link": "/en/appA/A.2"
+      },
+      {
+        "text": "A.3 combinational logic",
+        "link": "/en/appA/A.3"
+      },
+      {
+        "text": "A.4 Using a Hardware Description Language",
+        "link": "/en/appA/A.4"
+      },
+      {
+        "text": "A.5 Logic Unit Constructing a Basic Arithmetic",
+        "link": "/en/appA/A.5"
+      },
+      {
+        "text": "A.6 Faster Addition: Carry Lookahead",
+        "link": "/en/appA/A.6"
+      },
+      {
+        "text": "A.7 Clocks",
+        "link": "/en/appA/A.7"
+      },
+      {
+        "text": "A.8 Memory Elements: Flip-Flops, Latches,and Registers",
+        "link": "/en/appA/A.8"
+      },
+      {
+        "text": "A.9 Memory Elements: SRAMs and DRAMs",
+        "link": "/en/appA/A.9"
+      },
+      {
+        "text": "A.10 Finite-State Machines",
+        "link": "/en/appA/A.10"
+      },
+      {
+        "text": "A.11 Timing Methodologies",
+        "link": "/en/appA/A.11"
+      },
+      {
+        "text": "A.12 Field Programmable Devices",
+        "link": "/en/appA/A.12"
+      },
+      {
+        "text": "A.13 Concluding Remarks",
+        "link": "/en/appA/A.13"
+      },
+      {
+        "text": "A.14 Exercises",
+        "link": "/en/appA/A.14"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Appendix B Graphics and Computing GPUs",
+    "link": "/en/appB/",
+    "items": [
+      {
+        "text": "B.1 Introduction",
+        "link": "/en/appB/B.1"
+      },
+      {
+        "text": "B.2 GPU System Architectures",
+        "link": "/en/appB/B.2"
+      },
+      {
+        "text": "B.3 Programming GPUs",
+        "link": "/en/appB/B.3"
+      },
+      {
+        "text": "B.4 Multithreaded Multiprocessor Architecture",
+        "link": "/en/appB/B.4"
+      },
+      {
+        "text": "B.5 Parallel Memory System",
+        "link": "/en/appB/B.5"
+      },
+      {
+        "text": "B.6 Floating-point Arithmetic",
+        "link": "/en/appB/B.6"
+      },
+      {
+        "text": "B.7 Real Stuff: The NVIDIA GeForce 8800",
+        "link": "/en/appB/B.7"
+      },
+      {
+        "text": "B.8 Real Stuff: Mapping Applications to GPUs",
+        "link": "/en/appB/B.8"
+      },
+      {
+        "text": "B.9 Fallacies and Pitfalls",
+        "link": "/en/appB/B.9"
+      },
+      {
+        "text": "B.10 Concluding Remarks",
+        "link": "/en/appB/B.10"
+      },
+      {
+        "text": "B.11 Historical Perspective and FurtherReading",
+        "link": "/en/appB/B.11"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Appendix C Mapping Control to Hardware",
+    "link": "/en/appC/",
+    "items": [
+      {
+        "text": "C.1 Introduction",
+        "link": "/en/appC/C.1"
+      },
+      {
+        "text": "C.2 Implementing Combinational Control Units",
+        "link": "/en/appC/C.2"
+      },
+      {
+        "text": "C.3 Implementing Finite-State Machine Control",
+        "link": "/en/appC/C.3"
+      },
+      {
+        "text": "C.4 Implementing the Next-State Function with a Sequencer",
+        "link": "/en/appC/C.4"
+      },
+      {
+        "text": "C.5 Translating a Microprogram to Hardware",
+        "link": "/en/appC/C.5"
+      },
+      {
+        "text": "C.6 Concluding Remarks",
+        "link": "/en/appC/C.6"
+      },
+      {
+        "text": "C.7 Exercises",
+        "link": "/en/appC/C.7"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Appendix D Survey of Instruction Set Architectures",
+    "link": "/en/appD/",
+    "items": [
+      {
+        "text": "D.1 D. 1 Introduction",
+        "link": "/en/appD/D.1"
+      },
+      {
+        "text": "D.2 A Survey of RISC Architectures for Desktop, Server, and Embedded Computers",
+        "link": "/en/appD/D.2"
+      },
+      {
+        "text": "D.3 The Intel 80×86",
+        "link": "/en/appD/D.3"
+      },
+      {
+        "text": "D.4 The VAX Architecture",
+        "link": "/en/appD/D.4"
+      },
+      {
+        "text": "D.5 The IBM 360/370 Architecture for Mainframe Computers",
+        "link": "/en/appD/D.5"
+      },
+      {
+        "text": "D.6 Historical Perspective and References",
+        "link": "/en/appD/D.6"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "Further Reading",
+    "link": "/en/further-reading/"
+  },
+  {
+    "text": "Answers to Check Yourself",
+    "link": "/en/answers/"
+  },
+  {
+    "text": "Glossary",
+    "link": "/en/glossary/"
+  }
+]

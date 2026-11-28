@@ -1,0 +1,9 @@
+{
+  "title": "计算机组成与设计（RISC-V 版·第 2 版）",
+  "enTitle": "Computer Organization and Design (RISC-V, 2nd Ed.)",
+  "zhAtRoot": true,
+  "split": true,
+  "readerTitleLinks": true,
+  "sidenotes": true,
+  "github": "https://github.com/EPower233/cod-riscv-zh"
+}

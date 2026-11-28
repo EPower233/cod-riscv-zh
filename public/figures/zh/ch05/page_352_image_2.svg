@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="706.9" height="613.7" viewBox="0 0 285.02818 247.4711">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-muted: #57606a;
+    --bg-surface: #ffffff;
+    --surface: #f6f8fa;
+    --surface-mid: #d0d7de;
+    --stroke-mid: #8c959f;
+    --accent-1: #00acc8;
+    --accent-2: #00acc8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --fg: #e6edf3;
+    --fg-muted: #9da7b3;
+    --bg-surface: #1b1f24;
+    --surface: #21262d;
+    --surface-mid: #2f363f;
+    --stroke-mid: #7d8590;
+    --accent-1: #5ce5fb;
+    --accent-2: hsla(188, 80%, 50%, 0.3);
+    }
+  }
+  use:not([fill]), text:not([fill]) { fill: var(--fg); }
+</style>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" d="M83.1731 339.2749H368.20127V586.746H83.1731Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" d="M0 0H540V666H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" d="M88.799 344.9H362.20204V585H88.799Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" d="M88.799 344.9H362.20204V585H88.799Z"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" d="M88.799 344.9H362.20204V585H88.799Z"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,-29.173104,-22.430115)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H450"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<path transform="matrix(1,0,0,-1,82.012,2.1212769)" d="M0 0H-76.012V-76.012-152.023H0 76.012V-76.012 0Z" fill="var(--bg-surface)"/>
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,158.0242,154.14508)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H-76.012-152.024V76.012 152.024H-76.012 0V76.012 0Z"/>
+</g>
+
+
+<g clip-path="url(#clip_4)">
+
+</g>
+
+<path transform="matrix(1,0,0,-1,158.0242,143.28708)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H25.562V-65.606H-10.858V-56.288"/>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,146.5252,198.09906)" d="M0 0C-.311-1.033-.599-1.705-.932-2.534H2.221C2.079-2.237 1.601-1.033 1.288 0 .954 1.106 .726 2.108 .644 2.759 .563 2.108 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,158.0242,132.42707)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H25.136 35.57V-87.325H-21.717V-67.148"/>
+<path transform="matrix(1,0,0,-1,135.6662,198.09906)" d="M0 0C-.312-1.033-.6-1.705-.932-2.534H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.108 .644 2.759 .563 2.108 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,158.0242,121.56906)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H25.562 45.274V-109.043H-32.576V-78.006"/>
+<path transform="matrix(1,0,0,-1,124.8072,198.09906)" d="M0 0C-.312-1.033-.599-1.705-.932-2.534H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.108 .644 2.759 .563 2.108 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,158.0242,110.71008)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H25.562 54.978V-130.761H-43.435V-88.865"/>
+<path transform="matrix(1,0,0,-1,113.949199,198.09906)" d="M0 0C-.312-1.034-.6-1.704-.932-2.534H2.22C2.079-2.237 1.6-1.034 1.288 0 .954 1.106 .725 2.108 .644 2.759 .562 2.108 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,158.0242,78.13327)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0H25.562M0 10.859H25.562M0 21.718H25.562M0 32.577H25.562M0 43.436H25.562M0 54.294H25.562M0 65.153H25.562M-4.003 65.153C-6.204 65.153-8.003 63.353-8.003 61.153V4C-8.003 1.8-9.803 0-12.003 0-9.803 0-8.003-1.8-8.003-4V-61.154C-8.003-63.354-6.204-65.154-4.003-65.154M-10.858-72.009C-10.858-69.808-12.658-68.009-14.858-68.009H-72.011C-74.212-68.009-76.011-66.209-76.011-64.009-76.011-66.209-77.811-68.009-80.011-68.009H-137.165C-139.365-68.009-141.165-69.808-141.165-72.009"/>
+<path transform="matrix(1,0,0,-1,-83.1731,586.746)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M241.561 391.406H186.55V407.039H241.561Z"/>
+<path transform="matrix(1,0,0,-1,147.1662,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,146.5252,156.90506)" d="M0 0C-.311-1.033-.599-1.705-.932-2.533H2.221C2.079-2.237 1.601-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .563 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,136.30719,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.327"/>
+<path transform="matrix(1,0,0,-1,135.6662,156.90409)" d="M0 0C-.312-1.033-.6-1.705-.932-2.534H2.221C2.08-2.238 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.759 .563 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,125.448207,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,124.8072,156.90506)" d="M0 0C-.312-1.033-.599-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .563 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,114.589199,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,113.949199,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.534H2.22C2.079-2.237 1.6-1.033 1.288 0 .954 1.106 .725 2.109 .644 2.759 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,71.154,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,70.51339,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,60.295099,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,59.654504,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,49.436197,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,48.7956,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,38.577295,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,37.9367,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,27.718499,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,27.077797,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.08-2.237 1.6-1.033 1.288 0 .954 1.106 .726 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+<path transform="matrix(1,0,0,-1,16.859597,179.70706)" stroke-width=".75" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="var(--accent-1)" d="M0 0V21.326"/>
+<path transform="matrix(1,0,0,-1,16.218995,156.90506)" d="M0 0C-.312-1.033-.6-1.705-.932-2.533H2.221C2.079-2.237 1.6-1.033 1.288 0 .954 1.106 .725 2.109 .644 2.76 .562 2.109 .334 1.106 0 0" fill="var(--accent-2)"/>
+</g>
+<path transform="matrix(1,0,0,-1,-29.173104,250.08399)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="var(--fg)" d="M0 0H343"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</g>
+</g>
+
+<text x="82.01" y="39.51" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">组合逻辑</text>
+<text x="82.01" y="49.11" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">控制逻辑</text>
+<text x="128.31" y="80.46" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">输出</text>
+<text x="82.01" y="137.12" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">输入</text>
+<text x="130.60" y="189.62" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">状态寄存器</text>
+<text x="238.83" y="178.48" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">下一状态</text>
+<text x="235.45" y="48.21" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">数据通路控制输出</text>
+<text x="44.01" y="194.19" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">来自缓存的输入</text>
+<text x="44.01" y="203.79" font-size="8.0" fill="var(--fg)" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">数据通路</text>
+</svg>
