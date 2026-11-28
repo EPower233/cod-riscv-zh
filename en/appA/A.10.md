@@ -1,11 +1,11 @@
 # A.10 Finite-State Machines
 
-As we saw earlier, digital logic systems can be classified as combinational or sequential. Sequential systems contain state stored in memory elements internal to the system. Their behavior depends both on the set of inputs supplied and on the contents of the internal memory, or state of the system. Thus, a sequential system cannot be described with a truth table. Instead, a sequential system is described as a **finite-state machine** (or often just state machine). A finite-state machine has a set of states and two functions, called the **next-state function** and the output function. The set of states corresponds to all the possible values of the internal storage. Thus, if there are n bits of storage, there are $2^{n}$ states. The next-state function is a combinational function that, given the inputs and the current state, determines the next state of the system. The output function produces a set of outputs from the current state and the inputs. Figure A.10.1 shows this diagrammatically.
+As we saw earlier, digital logic systems can be classified as combinational or sequential. Sequential systems contain state stored in memory elements internal to the system. Their behavior depends both on the set of inputs supplied and on the contents of the internal memory, or state of the system. Thus, a sequential system cannot be described with a truth table. Instead, a sequential system is described as a **finite-state machine** (or often just state machine). A finite-state machine has a set of states and two functions, called the **next-state function** and the output function. The set of states corresponds to all the possible values of the internal storage. Thus, if there are n bits of storage, there are $2^{n}$ states. The next-state function is a combinational function that, given the inputs and the current state, determines the next state of the system. The output function produces a set of outputs from the current state and the inputs. [Figure A.10.1](#fig-a-10-1) shows this diagrammatically.
 
 > [!NOTE] Margin note
 > finite-state machine A sequential logic function consisting of a set of inputs and outputs, a next-state function that maps the current state and the inputs to a new state, and an output function that maps the current state and possibly the inputs to a set of asserted outputs.
 
-The state machines we discuss here and in Chapter 4 are synchronous. This means that the state changes together with the clock cycle, and a new state is computed once every clock. Thus, the state elements are updated only on the clock edge. We use this methodology in this section and throughout Chapter  4, and we do not usually show the clock explicitly. We use state machines throughout Chapter 4 to control the execution of the processor and the actions of the datapath.
+The state machines we discuss here and in [Chapter 4](../ch04/index.md) are synchronous. This means that the state changes together with the clock cycle, and a new state is computed once every clock. Thus, the state elements are updated only on the clock edge. We use this methodology in this section and throughout [Chapter  4](../ch04/index.md), and we do not usually show the clock explicitly. We use state machines throughout [Chapter 4](../ch04/index.md) to control the execution of the processor and the actions of the datapath.
 
 > [!NOTE] Margin note
 > next-state function A combinational function that, given the inputs and the current state, determines the next state of a finite-state machine.
@@ -18,7 +18,7 @@ FIGURE A.10.1 A state machine consists of internal storage that contains the sta
 
 </div>
 
-To illustrate how a finite-state machine operates and is designed, let’s look at a simple and classic example: controlling a traffic light. (Chapters 4 and 5 contain more detailed examples of using finite-state machines to control processor execution.) When a finite-state machine is used as a controller, the output function is often restricted to depend on just the current state. Such a finite-state machine is called a Moore machine. This is the type of finite-state machine we use throughout this book. If the output function can depend on both the current state and the current input, the machine is called a Mealy machine. These two machines are equivalent in their capabilities, and one can be turned into the other mechanically. The basic advantage of a Moore machine is that it can be faster, while a Mealy machine may be smaller, since it may need fewer states than a Moore machine. In Chapter 5, we discuss the differences in more detail and show a Verilog version of finite-state control using a Mealy machine.
+To illustrate how a finite-state machine operates and is designed, let’s look at a simple and classic example: controlling a traffic light. (Chapters 4 and 5 contain more detailed examples of using finite-state machines to control processor execution.) When a finite-state machine is used as a controller, the output function is often restricted to depend on just the current state. Such a finite-state machine is called a Moore machine. This is the type of finite-state machine we use throughout this book. If the output function can depend on both the current state and the current input, the machine is called a Mealy machine. These two machines are equivalent in their capabilities, and one can be turned into the other mechanically. The basic advantage of a Moore machine is that it can be faster, while a Mealy machine may be smaller, since it may need fewer states than a Moore machine. In [Chapter 5](../ch05/index.md), we discuss the differences in more detail and show a Verilog version of finite-state control using a Mealy machine.
 
 Our example concerns the control of a traffic light at an intersection of a northsouth route and an east-west route. For simplicity, we will consider only the green and red lights; adding the yellow light is left for an exercise. We want the lights to cycle no faster than 30 seconds in each direction, so we will use a 0.033-Hz clock so that the machine cycles between states at no faster than once every 30 seconds. There are two output signals:
 
@@ -46,7 +46,7 @@ Notice that we didn’t specify in the algorithm what happens when a car approac
 
 The finite-state machine is completed by specifying the output function.
 
-Before we examine how to implement this finite-state machine, let’s look at a graphical representation, which is often used for finite-state machines. In this representation, nodes are used to indicate states. Inside the node we place a list of the outputs that are active for that state. Directed arcs are used to show the next-state function, with labels on the arcs specifying the input condition as logic functions. Figure A.10.2 shows the graphical representation for this finite-state machine.
+Before we examine how to implement this finite-state machine, let’s look at a graphical representation, which is often used for finite-state machines. In this representation, nodes are used to indicate states. Inside the node we place a list of the outputs that are active for that state. Directed arcs are used to show the next-state function, with labels on the arcs specifying the input condition as logic functions. [Figure A.10.2](#fig-a-10-2) shows the graphical representation for this finite-state machine.
 
 <table><tbody><tr><td rowspan="2"></td><td colspan="2">Outputs</td></tr><tr><td>NSlite</td><td>EWlite</td></tr><tr><td>NSgreen</td><td>1</td><td>0</td></tr><tr><td>EWgreen</td><td>0</td><td>1</td></tr></tbody></table>
 
@@ -58,7 +58,7 @@ FIGURE A.10.2 The graphical representation of the two-state traffic light contro
 
 </div>
 
-A finite-state machine can be implemented with a register to hold the current state and a block of combinational logic that computes the next-state function and the output function. Figure A.10.3 shows how a finite-state machine with 4 bits of state, and thus up to 16 states, might look. To implement the finite-state machine in this way, we must first assign state numbers to the states. This process is called state assignment. For example, we could assign NSgreen to state 0 and EWgreen to state 1. The state register would contain a single bit. The next-state function would be given as
+A finite-state machine can be implemented with a register to hold the current state and a block of combinational logic that computes the next-state function and the output function. [Figure A.10.3](#fig-a-10-3) shows how a finite-state machine with 4 bits of state, and thus up to 16 states, might look. To implement the finite-state machine in this way, we must first assign state numbers to the states. This process is called state assignment. For example, we could assign NSgreen to state 0 and EWgreen to state 1. The state register would contain a single bit. The next-state function would be given as
 
 $$
 \mathsf{NextState} = ( \overline { { \mathsf{CurrentState} } } \cdot \mathsf{EWcar} ) + ( \mathsf{CurrentState} \cdot \overline { { \mathsf{NScar} } } )
@@ -70,7 +70,7 @@ $$
 \begin{aligned} NSlite  &= \overline{ C urrentState } \\ EWLite  &=  C urrentState \end{aligned}
 $$
 
-The combinational logic block is often implemented using structured logic, such as a PLA. A PLA can be constructed automatically from the next-state and output function tables. In fact, there are computer-aided design (CAD) programs that take either a graphical or textual representation of a finite-state machine and produce an optimized implementation automatically. In Chapters 4 and 5, finitestate machines were used to control processor execution. **Appendix C** discusses the detailed implementation of these controllers with both PLAs and ROMs.
+The combinational logic block is often implemented using structured logic, such as a PLA. A PLA can be constructed automatically from the next-state and output function tables. In fact, there are computer-aided design (CAD) programs that take either a graphical or textual representation of a finite-state machine and produce an optimized implementation automatically. In Chapters 4 and 5, finitestate machines were used to control processor execution. **[Appendix C](../appC/index.md)** discusses the detailed implementation of these controllers with both PLAs and ROMs.
 
 ![](/figures/en/appA/page_869_image_2.svg)
 
@@ -80,7 +80,7 @@ FIGURE A.10.3 A finite-state machine is implemented with a state register that h
 
 </div>
 
-To show how we might write the control in Verilog, Figure A.10.4 shows a Verilog version designed for synthesis. Note that for this simple control function, a Mealy machine is not useful, but this style of specification is used in Chapter 5 to implement a control function that is a Mealy machine and has fewer states than the Moore machine controller.
+To show how we might write the control in Verilog, Figure A.10.4 shows a Verilog version designed for synthesis. Note that for this simple control function, a Mealy machine is not useful, but this style of specification is used in [Chapter 5](../ch05/index.md) to implement a control function that is a Mealy machine and has fewer states than the Moore machine controller.
 
 ```verilog
 module TrafficLite (EWCar,NSCar,EWLite,NSLite,clock);

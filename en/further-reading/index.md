@@ -32,7 +32,7 @@ Two videotapes on the history of computing, produced by Gordon and Gwen Bell, in
 
 Burks, A. W., H. H. Goldstine, and J. von Neumann [1946]. “Preliminary discussion of the logical design of an electronic computing instrument,” Report to the U.S. Army Ordnance Department, p. 1; also appears in Papers of John von Neumann, W. Aspray and A. Burks (Eds.), MIT Press, Cambridge, MA, and Tomash Publishers, Los Angeles, 1987, 97–146.
 
-A classic paper explaining computer hardware and software before the first stored-program computer was built. We quote extensively from it in Chapter  3. It simultaneously explained computers to the world and was a source of controversy because the first draft did not give credit to Eckert and Mauchly.
+A classic paper explaining computer hardware and software before the first stored-program computer was built. We quote extensively from it in [Chapter  3](../ch03/index.md). It simultaneously explained computers to the world and was a source of controversy because the first draft did not give credit to Eckert and Mauchly.
 
 Campbell-Kelly, M. and W. Aspray [1996]. Computer: A History of the Information Machine, Basic Books, New York.
 
@@ -56,7 +56,7 @@ Hayes, B. [2007]. “Computing in a parallel universe,” American Scientist, Vo
 
 An overview of the parallel computing challenge written for the layman.
 
-Hennessy, J. L. and D. A. Patterson [2012]. Chapter 1 of Computer Architecture: A Quantitative Approach, fifth edition, Morgan Kaufmann Publishers, Waltham, MA. Section 1.5 goes into more detail on power, Section 1.6 contains much more detail on the cost of integrated circuits and explains the reasons for the difference between price and cost, and Section 1.8 gives more details on evaluating performance.
+Hennessy, J. L. and D. A. Patterson [2012]. [Chapter 1](../ch01/index.md) of Computer Architecture: A Quantitative Approach, fifth edition, Morgan Kaufmann Publishers, Waltham, MA. [Section 1.5](../ch01/1.5.md) goes into more detail on power, [Section 1.6](../ch01/1.6.md) contains much more detail on the cost of integrated circuits and explains the reasons for the difference between price and cost, and [Section 1.8](../ch01/1.8.md) gives more details on evaluating performance.
 
 Lampson, B. W. [1986]. “Personal distributed computing; The Alto and Ethernet software.” In ACM Conference on the History of Personal Workstations (January).
 
@@ -148,7 +148,7 @@ Fisher, J. A., and B. R. Rau [1993]. Journal of Supercomputing (January), Kluwer
 
 Hennessy, J. L., and D. A. Patterson [2012]. Computer Architecture: A Quantitative Approach, fifth edition, Morgan Kaufmann, Waltham, MA.
 
-Chapter 3 and Appendix C go into considerably more detail about pipelined processors (almost 200 pages), including superscalar processors and VLIW processors. Appendix G describes Itanium.
+[Chapter 3](../ch03/index.md) and [Appendix C](../appC/index.md) go into considerably more detail about pipelined processors (almost 200 pages), including superscalar processors and VLIW processors. Appendix G describes Itanium.
 
 Jouppi, N. P. and D. W. Wall [1989]. “Available instruction-level parallelism for superscalar and superpipelined processors,’’ Proc. Third Conf. on Architectural Support for Programming Languages and Operating Systems, IEEE/ACM (April), Boston, 272–82.
 
@@ -176,7 +176,7 @@ A reference paper of cache miss rates for many cache sizes for the SPEC2000 benc
 
 Conti, C, D. H. Gibson, and S. H. Pitowsky [1968]. “Structural aspects of the System/360 Model 85, part I: General organization”, IBM Systems J. 7:1, 2–14. A classic paper that describes the first commercial computer to use a cache and its resulting performance.
 
-Hennessy, J., and D. Patterson [2012]. Chapter  2 and Appendix B in Computer Architecture: A Quantitative Approach, fifth edition, Morgan Kaufmann Publishers, Waltham, MA.
+Hennessy, J., and D. Patterson [2012]. [Chapter  2](../ch02/index.md) and [Appendix B](../appB/index.md) in Computer Architecture: A Quantitative Approach, fifth edition, Morgan Kaufmann Publishers, Waltham, MA.
 
 For more in-depth coverage of a variety of topics including protection, cache performance of out-of-order processors, virtually addressed caches, multilevel caches, compiler optimizations, additional latency tolerance mechanisms, and cache coherency.
 
@@ -214,7 +214,7 @@ An operating system textbook with a good discussion of virtual memory.
 
 Waterman, A. Y. Lee, D. Patterson, and K. Asanović [2016]. The RISC-V Instruction Set Manual, Volume II: Privileged Architecture, Version 1.9.1.
 
-The RISC-V Privileged Architecture manual discusses in more detail the layered privilege mode design and the memory address-translation and protection schemes described in Chapter 5.
+The RISC-V Privileged Architecture manual discusses in more detail the layered privilege mode design and the memory address-translation and protection schemes described in [Chapter 5](../ch05/index.md).
 
 Wilkes, M. [1965]. “Slave memories and dynamic storage allocation”, IEEE Trans. Electronic Computers EC 14(2 (April)), 270–271. The first classic paper on caches.
 

@@ -36,7 +36,7 @@ You can imagine how the equation expands as we get to higher bits in the adder; 
 
 ## A.6.2 Fast Carry Using the First Level of Abstraction: Propagate and Generate
 
-Most fast-carry schemes limit the complexity of the equations to simplify the hardware, while still making substantial speed improvements over ripple carry. One such scheme is a carry-lookahead adder. In Chapter  1, we said computer systems cope with complexity by using levels of abstraction. A carry-lookahead adder relies on levels of abstraction in its implementation.
+Most fast-carry schemes limit the complexity of the equations to simplify the hardware, while still making substantial speed improvements over ripple carry. One such scheme is a carry-lookahead adder. In [Chapter  1](../ch01/index.md), we said computer systems cope with complexity by using levels of abstraction. A carry-lookahead adder relies on levels of abstraction in its implementation.
 
 Let’s factor our original equation as a first step:
 
@@ -96,7 +96,7 @@ $$
 \begin{aligned}\mathtt{c4 = g3 + (p3 \cdot g2) + (p3 \cdot p2 \cdot g1) + (p3 \cdot p2 \cdot p1 \cdot g0)} \\ + (\mathtt{p3 \cdot p2 \cdot p1 \cdot p0 \cdot c0})\end{aligned}
 $$
 
-These equations just represent common sense: CarryIni is a 1 if some earlier adder generates a carry and all intermediary adders propagate a carry. Figure A.6.1 uses plumbing to try to explain carry lookahead.
+These equations just represent common sense: CarryIni is a 1 if some earlier adder generates a carry and all intermediary adders propagate a carry. [Figure A.6.1](#fig-a-6-1) uses plumbing to try to explain carry lookahead.
 
 Even this simplified form leads to large equations and, hence, considerable logic even for a 16-bit adder. Let’s try moving to two levels of abstraction.
 
@@ -116,9 +116,9 @@ $$
 \begin{aligned}\mathrm{G}0 &= \mathrm{g}3 + (\mathrm{p}3 \cdot \mathrm{g}2) + (\mathrm{p}3 \cdot \mathrm{p}2 \cdot \mathrm{g}1) + (\mathrm{p}3 \cdot \mathrm{p}2 \cdot \mathrm{p}1 \cdot \mathrm{g}0) \\\mathrm{G}1 &= \mathrm{g}7 + (\mathrm{p}7 \cdot \mathrm{g}6) + (\mathrm{p}7 \cdot \mathrm{p}6 \cdot \mathrm{g}5) + (\mathrm{p}7 \cdot \mathrm{p}6 \cdot \mathrm{p}5 \cdot \mathrm{g}4) \\\mathrm{G}2 &= \mathrm{g}11 + (\mathrm{p}11 \cdot \mathrm{g}10) + (\mathrm{p}11 \cdot \mathrm{p}10 \cdot \mathrm{g}9) + (\mathrm{p}11 \cdot \mathrm{p}10 \cdot \mathrm{p}9 \cdot \mathrm{g}8) \\\mathrm{G}3 &= \mathrm{g}15 + (\mathrm{p}15 \cdot \mathrm{g}14) + (\mathrm{p}15 \cdot \mathrm{p}14 \cdot \mathrm{g}13) + (\mathrm{p}15 \cdot \mathrm{p}14 \cdot \mathrm{p}13 \cdot \mathrm{g}12)\end{aligned}
 $$
 
-Figure A.6.2 updates our plumbing analogy to show P0 and G0.
+[Figure A.6.2](#fig-a-6-2) updates our plumbing analogy to show P0 and G0.
 
-Then the equations at this higher level of abstraction for the carry in for each 4-bit group of the 16-bit adder (C1, C2, C3, C4 in Figure A.6.3) are very similar to the carry out equations for each bit of the 4-bit adder (c1, c2, c3, c4) on page A-40:
+Then the equations at this higher level of abstraction for the carry in for each 4-bit group of the 16-bit adder (C1, C2, C3, C4 in [Figure A.6.3](#fig-a-6-3)) are very similar to the carry out equations for each bit of the 4-bit adder (c1, c2, c3, c4) on page A-40:
 
 $$
 \begin{aligned}\mathrm{C1} &= \mathrm{G0} + (\mathrm{P0} \cdot \mathrm{c0}) \\\mathrm{C2} &= \mathrm{G1} + (\mathrm{P1} \cdot \mathrm{G0}) + (\mathrm{P1} \cdot \mathrm{P0} \cdot \mathrm{c0}) \\\mathrm{C3} &= \mathrm{G2} + (\mathrm{P2} \cdot \mathrm{G1}) + (\mathrm{P2} \cdot \mathrm{P1} \cdot \mathrm{G0}) + (\mathrm{P2} \cdot \mathrm{P1} \cdot \mathrm{P0} \cdot \mathrm{c0}) \\\mathrm{C4} &= \mathrm{G3} + (\mathrm{P3} \cdot \mathrm{G2}) + (\mathrm{P3} \cdot \mathrm{P2} \cdot \mathrm{G1}) + (\mathrm{P3} \cdot \mathrm{P2} \cdot \mathrm{P1} \cdot \mathrm{G0}) \\&\quad + (\mathrm{P3} \cdot \mathrm{P2} \cdot \mathrm{P1} \cdot \mathrm{P0} \cdot \mathrm{c0})\end{aligned}
@@ -140,7 +140,7 @@ FIGURE A.6.2 A plumbing analogy for the next-level carry-lookahead signals P0 an
 
 </div>
 
-Figure A.6.3 shows 4-bit adders connected with such a carry-lookahead unit. The exercises explore the speed differences between these carry schemes, different notations for multibit propagate and generate signals, and the design of a 32-bit adder.
+[Figure A.6.3](#fig-a-6-3) shows 4-bit adders connected with such a carry-lookahead unit. The exercises explore the speed differences between these carry schemes, different notations for multibit propagate and generate signals, and the design of a 32-bit adder.
 
 ![](/figures/en/appA/page_842_image_2.svg)
 
@@ -202,7 +202,7 @@ To appreciate the importance of carry lookahead, we need to calculate the relati
 
 One simple way to model time for logic is to assume each AND or OR gate takes the same time for a signal to pass through it. Time is estimated by simply counting the number of gates along the path through a piece of logic. Compare the number of gate delays for paths of two 16-bit adders, one using ripple carry and one using two-level carry lookahead.
 
-Figure A.5.5 on page A-28 shows that the carry out signal takes two gate delays per bit. Then the number of gate delays between a carry in to the least significant bit and the carry out of the most significant is $16 \times 2 = 32$.
+[Figure A.5.5](./A.5.md#fig-a-5-5) on page A-28 shows that the carry out signal takes two gate delays per bit. Then the number of gate delays between a carry in to the least significant bit and the carry out of the most significant is $16 \times 2 = 32$.
 
 For carry lookahead, the carry out of the most significant bit is just C4, defined in the example. It takes two levels of logic to specify C4 in terms of Pi and Gi (the OR of several AND terms). Pi is specified in one level of logic (AND) using pi, and Gi is specified in two levels using pi and gi, so the worst case for this next level of abstraction is two levels of logic. pi and gi are each one level of logic, defined in terms of ai and bi. If we assume one gate delay for each level of logic in these equations, the worst case is $2 + 2 + 1 = 5$ gate delays.
 
@@ -227,7 +227,7 @@ Check Using the simple estimate of hardware speed above with gate delays, what i
 3. Eight-bit adds are faster than 64 bits, even with carry lookahead.
 
 > [!NOTE] Elaboration
-> We have now accounted for all but one of the arithmetic and logical operations for the core RISC-V instruction set: the ALU in Figure A.5.14 omits support of shift instructions. It would be possible to widen the ALU multiplexor to include a left shift by 1 bit or a right shift by 1 bit. But hardware designers have created a circuit called a barrel shifter, which can shift from 1 to 31 bits in no more time than it takes to add two 32-bit numbers, so shifting is normally done outside the ALU.
+> We have now accounted for all but one of the arithmetic and logical operations for the core RISC-V instruction set: the ALU in [Figure A.5.14](./A.5.md#fig-a-5-14) omits support of shift instructions. It would be possible to widen the ALU multiplexor to include a left shift by 1 bit or a right shift by 1 bit. But hardware designers have created a circuit called a barrel shifter, which can shift from 1 to 31 bits in no more time than it takes to add two 32-bit numbers, so shifting is normally done outside the ALU.
 
 > [!NOTE] Elaboration
 > The logic equation for the Sum output of the full adder on page A-28 can be expressed more simply by using a more powerful gate than AND and OR. An exclusive OR gate is true if the two operands disagree; that is,

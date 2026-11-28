@@ -4,7 +4,7 @@ In this section, we look at a couple of larger logic building blocks that we use
 
 ## Decoders
 
-One logic block that we will use in building larger components is a **decoder**. The most common type of decoder has an n-bit input and $2^{n}$ outputs, where only one output is asserted for each input combination. This decoder translates the n-bit input into a signal that corresponds to the binary value of the n-bit input. The outputs are thus usually numbered, say, $Out0, Out1, \ldots, Out2^{n}-1$. If the value of the input is i, then Outi will be true and all other outputs will be false. Figure A.3.1 shows a 3-bit decoder and the truth table. This decoder is called a 3-to-8 decoder since there are three inputs and eight ($2^{3}$) outputs. There is also a logic element called an encoder that performs the inverse function of a decoder, taking $2^{n}$ inputs and producing an n-bit output.
+One logic block that we will use in building larger components is a **decoder**. The most common type of decoder has an n-bit input and $2^{n}$ outputs, where only one output is asserted for each input combination. This decoder translates the n-bit input into a signal that corresponds to the binary value of the n-bit input. The outputs are thus usually numbered, say, $Out0, Out1, \ldots, Out2^{n}-1$. If the value of the input is i, then Outi will be true and all other outputs will be false. [Figure A.3.1](#fig-a-3-1) shows a 3-bit decoder and the truth table. This decoder is called a 3-to-8 decoder since there are three inputs and eight ($2^{3}$) outputs. There is also a logic element called an encoder that performs the inverse function of a decoder, taking $2^{n}$ inputs and producing an n-bit output.
 
 > [!NOTE] Margin note
 > decoder A logic block that has an n-bit input and $2^{n}$ outputs, where only one output is asserted for each input combination.
@@ -13,7 +13,7 @@ One logic block that we will use in building larger components is a **decoder**.
 
 a. A 3-bit decoder
 
-<table><tbody><tr><td colspan="4">Inputs</td><td colspan="7">Outputs</td></tr><tr><td>12</td><td>11</td><td>10</td><td>Out7</td><td>Out6</td><td>Out5</td><td>Out4</td><td>Out3</td><td>Out2</td><td>Out1</td><td>Out0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<table><thead><tr><th colspan="3">Inputs</th><th colspan="8">Outputs</th></tr><tr><th>I2</th><th>I1</th><th>I0</th><th>Out7</th><th>Out6</th><th>Out5</th><th>Out4</th><th>Out3</th><th>Out2</th><th>Out1</th><th>Out0</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
 
 b. The truth table for a 3-bit decoder
 
@@ -33,7 +33,7 @@ FIGURE A.3.2 A two-input multiplexor on the left and its implementation with gat
 
 ## Multiplexors
 
-One basic logic function that we use quite often in Chapter 4 is the multiplexor. A multiplexor might more properly be called a selector, since its output is one of the inputs that is selected by a control. Consider the two-input multiplexor. The left side of Figure A.3.2 shows this multiplexor has three inputs: two data values and a **selector** (or **control**) **value**. The selector value determines which of the inputs becomes the output. We can represent the logic function computed by a two-input multiplexor, shown in gate form on the right side of Figure A.3.2, as $C = ( \bar { A } \cdot S ) + ( \bar { B } \cdot S )$
+One basic logic function that we use quite often in [Chapter 4](../ch04/index.md) is the multiplexor. A multiplexor might more properly be called a selector, since its output is one of the inputs that is selected by a control. Consider the two-input multiplexor. The left side of [Figure A.3.2](#fig-a-3-2) shows this multiplexor has three inputs: two data values and a **selector** (or **control**) **value**. The selector value determines which of the inputs becomes the output. We can represent the logic function computed by a two-input multiplexor, shown in gate form on the right side of [Figure A.3.2](#fig-a-3-2), as $C = ( \bar { A } \cdot S ) + ( \bar { B } \cdot S )$
 
 > [!NOTE] Margin note
 > selector value Also called control value. The control signal that is used to select one of the input values of a multiplexor as the output of the multiplexor.
@@ -115,7 +115,7 @@ We can use this relationship between a truth table and a two-level representatio
 > [!NOTE] Margin note
 > A structured-logic element composed of a set of inputs and corresponding input complements and two stages of logic: the first generates product terms of the inputs and input complements, and the second generates sum terms of the product terms. Hence, PLAs implement logic functions as a sum of products.
 
-The sum-of-products representation corresponds to a common structured-logic implementation called a **programmable logic array (PLA)**. A PLA has a set of inputs and corresponding input complements (which can be implemented with a set of inverters), and two stages of logic. The first stage is an array of AND gates that form a set of **product terms** (sometimes called **minterms**); each product term can consist of any of the inputs or their complements. The second stage is an array of OR gates, each of which forms a logical sum of any number of the product terms. Figure A.3.3 shows the basic form of a PLA.
+The sum-of-products representation corresponds to a common structured-logic implementation called a **programmable logic array (PLA)**. A PLA has a set of inputs and corresponding input complements (which can be implemented with a set of inverters), and two stages of logic. The first stage is an array of AND gates that form a set of **product terms** (sometimes called **minterms**); each product term can consist of any of the inputs or their complements. The second stage is an array of OR gates, each of which forms a logical sum of any number of the product terms. [Figure A.3.3](#fig-a-3-3) shows the basic form of a PLA.
 
 > [!NOTE] Margin note
 > **minterms** Also called **product terms**. A set of logic inputs joined by conjunction (AND operations); the product terms form the first logic stage of the programmable logic array (PLA).
@@ -128,7 +128,7 @@ FIGURE A.3.3 The basic form of a PLA consists of an array of AND gates followed 
 
 </div>
 
-A PLA can directly implement the truth table of a set of logic functions with multiple inputs and outputs. Since each entry where the output is true requires a product term, there will be a corresponding row in the PLA. Each output corresponds to a potential row of OR gates in the second stage. The number of OR gates corresponds to the number of truth table entries for which the output is true. The total size of a PLA, such as that shown in Figure A.3.3, is equal to the sum of the size of the AND gate array (called the AND plane) and the size of the OR gate array (called the OR plane). Looking at Figure A.3.3, we can see that the size of the AND gate array is equal to the number of inputs times the number of different product terms, and the size of the OR gate array is the number of outputs times the number of product terms.
+A PLA can directly implement the truth table of a set of logic functions with multiple inputs and outputs. Since each entry where the output is true requires a product term, there will be a corresponding row in the PLA. Each output corresponds to a potential row of OR gates in the second stage. The number of OR gates corresponds to the number of truth table entries for which the output is true. The total size of a PLA, such as that shown in [Figure A.3.3](#fig-a-3-3), is equal to the sum of the size of the AND gate array (called the AND plane) and the size of the OR gate array (called the OR plane). Looking at [Figure A.3.3](#fig-a-3-3), we can see that the size of the AND gate array is equal to the number of inputs times the number of different product terms, and the size of the OR gate array is the number of outputs times the number of product terms.
 
 A PLA has two characteristics that help make it an efficient way to implement a set of logic functions. First, only the truth table entries that produce a true value for at least one output have any logic gates associated with them. Second, each different product term will have only one entry in the PLA, even if the product term is used in multiple outputs. Let’s look at an example.
 
@@ -138,21 +138,11 @@ A PLA has two characteristics that help make it an efficient way to implement a 
 
 Here is the truth table we constructed earlier:
 
-| | Inputs | | | Outputs | |
-| --- | --- | --- | --- | --- | --- |
-| A | B | C | D | E | F |
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 | 0 |
-| 0 | 1 | 0 | 1 | 0 | 0 |
-| 0 | 1 | 1 | 1 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 0 | 0 |
-| 1 | 0 | 1 | 1 | 1 | 0 |
-| 1 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 1 |
+<table><thead><tr><th colspan="3">Inputs</th><th colspan="3">Outputs</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
 
-Since there are seven unique product terms with at least one true value in the output section, there will be seven columns in the AND plane. The number of rows in the AND plane is three (since there are three inputs), and there are also three rows in the OR plane (since there are three outputs). Figure A.3.4 shows the resulting PLA, with the product terms corresponding to the truth table entries from top to bottom.
+Since there are seven unique product terms with at least one true value in the output section, there will be seven columns in the AND plane. The number of rows in the AND plane is three (since there are three inputs), and there are also three rows in the OR plane (since there are three outputs). [Figure A.3.4](#fig-a-3-4) shows the resulting PLA, with the product terms corresponding to the truth table entries from top to bottom.
 
-Rather than drawing all the gates, as we do in Figure A.3.4, designers often show just the position of AND gates and OR gates. Dots are used on the intersection of a product term signal line and an input line or an output line when a corresponding AND gate or OR gate is required. Figure A.3.5 shows how the PLA of Figure A.3.4 would look when drawn in this way. The contents of a PLA are fixed when the PLA is created, although there are also forms of PLA-like structures, called PLAs, that can be programmed electronically when a designer is ready to use them.
+Rather than drawing all the gates, as we do in [Figure A.3.4](#fig-a-3-4), designers often show just the position of AND gates and OR gates. Dots are used on the intersection of a product term signal line and an input line or an output line when a corresponding AND gate or OR gate is required. [Figure A.3.5](#fig-a-3-5) shows how the PLA of [Figure A.3.4](#fig-a-3-4) would look when drawn in this way. The contents of a PLA are fixed when the PLA is created, although there are also forms of PLA-like structures, called PLAs, that can be programmed electronically when a designer is ready to use them.
 
 > [!NOTE] Margin note
 > **read-only memory (ROM)** A memory whose contents are designated at creation time, after which the contents can only be read. ROM is used as structured logic to implement a set of logic functions by using the terms in the logic functions as address inputs and the outputs as bits in each word of the memory.
@@ -180,7 +170,7 @@ FIGURE A.3.4 The PLA for implementing the logic function described in the exampl
 
 A ROM can encode a collection of logic functions directly from the truth table. For example, if there are $n$ functions with $m$ inputs, we need a ROM with $m$ address lines (and $2^{m}$ entries), with each entry being $n$ bits wide. The entries in the input portion of the truth table represent the addresses of the entries in the ROM, while the contents of the output portion of the truth table constitute the contents of the ROM. If the truth table is organized so that the sequence of entries in the input portion constitutes a sequence of binary numbers (as have all the truth tables we have shown so far), then the output portion gives the ROM contents in order as well. In the example starting on page A-13, there were three inputs and three outputs. This leads to a ROM with $2^{3} = 8$ entries, each 3 bits wide. The contents of those entries in increasing order by address are directly given by the output portion of the truth table that appears on page A-14.
 
-ROMs and PLAs are closely related. A ROM is fully decoded: it contains a full output word for every possible input combination. A PLA is only partially decoded. This means that a ROM will always contain more entries. For the earlier truth table on page A-14, the ROM contains entries for all eight possible inputs, whereas the PLA contains only the seven active product terms. As the number of inputs grows, the number of entries in the ROM grows exponentially. In contrast, for most real logic functions, the number of product terms grows much more slowly (see the examples in **Appendix C**). This difference makes PLAs generally more efficient for implementing combinational logic functions. ROMs have the advantage of being able to implement any logic function with the matching number of inputs and outputs. This advantage makes it easier to change the ROM contents if the logic function changes, since the size of the ROM need not change.
+ROMs and PLAs are closely related. A ROM is fully decoded: it contains a full output word for every possible input combination. A PLA is only partially decoded. This means that a ROM will always contain more entries. For the earlier truth table on page A-14, the ROM contains entries for all eight possible inputs, whereas the PLA contains only the seven active product terms. As the number of inputs grows, the number of entries in the ROM grows exponentially. In contrast, for most real logic functions, the number of product terms grows much more slowly (see the examples in **[Appendix C](../appC/index.md)**). This difference makes PLAs generally more efficient for implementing combinational logic functions. ROMs have the advantage of being able to implement any logic function with the matching number of inputs and outputs. This advantage makes it easier to change the ROM contents if the logic function changes, since the size of the ROM need not change.
 
 ![](/figures/en/appA/page_815_image_2.svg)
 
@@ -192,7 +182,7 @@ FIGURE A.3.5 A PLA drawn using dots to indicate the components of the product te
 
 In addition to ROMs and PLAs, modern logic synthesis systems will also translate small blocks of combinational logic into a collection of gates that can be placed and wired automatically. Although some small collections of gates are usually not area-efficient, for small logic functions they have less overhead than the rigid structure of a ROM and PLA and so are preferred.
 
-For designing logic outside of a custom or semicustom integrated circuit, a common choice is a field programming device; we describe these devices in Section A.12.
+For designing logic outside of a custom or semicustom integrated circuit, a common choice is a field programming device; we describe these devices in [Section A.12](./A.12.md).
 
 ## Don’t Cares
 
@@ -216,35 +206,15 @@ Show the full truth table for this function and the truth table using don’t ca
 
 **Answer:** Here’s the full truth table, without don’t cares:
 
-| | Inputs | | | Outputs | |
-| --- | --- | --- | --- | --- | --- |
-| A | B | C | D | E | F |
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 1 |
-| 0 | 1 | 1 | 1 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 1 |
-| 1 | 0 | 1 | 1 | 1 | 0 |
-| 1 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 1 | 0 |
+<table><thead><tr><th colspan="3">Inputs</th><th colspan="3">Outputs</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
 
 This requires seven product terms without optimization. The truth table written with output don’t cares looks like this:
 
-| | Inputs | | | Outputs | |
-| --- | --- | --- | --- | --- | --- |
-| A | B | C | D | E | F |
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 1 |
-| 0 | 1 | 1 | 1 | 1 | X |
-| 1 | 0 | 0 | 1 | 1 | X |
-| 1 | 0 | 1 | 1 | 1 | X |
-| 1 | 1 | 0 | 1 | 1 | X |
-| 1 | 1 | 1 | 1 | 1 | X |
+<table><thead><tr><th colspan="3">Inputs</th><th colspan="3">Outputs</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td></tr></tbody></table>
 
 If we also use the input don’t cares, this truth table can be further simplified to yield the following:
 
-<table><tbody><tr><td colspan=6>Inputs Outputs A B C D E F</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>X</td><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>X</td><td>X</td><td>1</td><td>1</td><td>X</td></tr></tbody></table>
+<table><thead><tr><th colspan="3">Inputs</th><th colspan="3">Outputs</th></tr><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>X</td><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>X</td><td>X</td><td>1</td><td>1</td><td>X</td></tr></tbody></table>
 
 This simplified truth table requires a PLA with four minterms, or it can be implemented in discrete gates with one two-input AND gate and three OR gates (two with three inputs and one with two inputs). This compares to the original truth table that had seven minterms and would have required four AND gates.
 
@@ -261,7 +231,7 @@ For example, in the RISC-V instruction set, the result of an instruction that is
 > [!NOTE] Margin note
 > bus In logic design, a collection of data lines that is treated together as a single logical signal; also, a shared collection of lines with multiple sources and uses.
 
-We indicate that a signal is a bus rather than a single 1-bit line by showing it with a thicker line in a figure. Most buses are 32 bits wide; those that are not are explicitly labeled with their width. When we show a logic unit whose inputs and outputs are buses, this means that the unit must be replicated a sufficient number of times to accommodate the width of the input. Figure A.3.6 shows how we draw a multiplexor that selects between a pair of 32-bit buses and how this expands in terms of 1-bitwide multiplexors. Sometimes we need to construct an array of logic elements where the inputs for some elements in the array are outputs from earlier elements. For example, this is how a multibit-wide ALU is constructed. In such cases, we must explicitly show how to create wider arrays, since the individual elements of the array are no longer independent, as they are in the case of a 32-bit-wide multiplexor.
+We indicate that a signal is a bus rather than a single 1-bit line by showing it with a thicker line in a figure. Most buses are 32 bits wide; those that are not are explicitly labeled with their width. When we show a logic unit whose inputs and outputs are buses, this means that the unit must be replicated a sufficient number of times to accommodate the width of the input. [Figure A.3.6](#fig-a-3-6) shows how we draw a multiplexor that selects between a pair of 32-bit buses and how this expands in terms of 1-bitwide multiplexors. Sometimes we need to construct an array of logic elements where the inputs for some elements in the array are outputs from earlier elements. For example, this is how a multibit-wide ALU is constructed. In such cases, we must explicitly show how to create wider arrays, since the individual elements of the array are no longer independent, as they are in the case of a 32-bit-wide multiplexor.
 
 a. A 32-bit wide 2-to-1 multiplexor
 
@@ -269,7 +239,11 @@ a. A 32-bit wide 2-to-1 multiplexor
 
 b. The 32-bit wide multiplexor is actually an array of 32 1-bit multiplexors
 
+<div class="figure-caption" id="fig-a-3-6">
+
 FIGURE A.3.6 A multiplexor is arrayed 64 times to perform a selection between two 64-bit inputs. Note that there is still only one data selection signal used for all 32 1-bit multiplexors.
+
+</div>
 
 ## hardware description language
 

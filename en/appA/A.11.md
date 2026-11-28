@@ -4,7 +4,7 @@ Throughout this appendix and in the rest of the text, we use an edge-triggered t
 
 The purpose of this section is to introduce the major concepts in clocking methodology. The section makes some important simplifying assumptions; if you are interested in understanding timing methodology in more detail, consult one of the references listed at the end of this appendix.
 
-We use an edge-triggered timing methodology because it is simpler to explain and has fewer rules required for correctness. In particular, if we assume that all clocks arrive at the same time, we are guaranteed that a system with edge-triggered registers between blocks of combinational logic can operate correctly without races if we simply make the clock long enough. A race occurs when the contents of a state element depend on the relative speed of different logic elements. In an edgetriggered design, the clock cycle must be long enough to accommodate the path from one flip-flop through the combinational logic to another flip-flop where it must satisfy the setup-time requirement. Figure A.11.1 shows this requirement for a system using rising edge-triggered flip-flops. In such a system the clock period (or cycle time) must be at least as large as
+We use an edge-triggered timing methodology because it is simpler to explain and has fewer rules required for correctness. In particular, if we assume that all clocks arrive at the same time, we are guaranteed that a system with edge-triggered registers between blocks of combinational logic can operate correctly without races if we simply make the clock long enough. A race occurs when the contents of a state element depend on the relative speed of different logic elements. In an edgetriggered design, the clock cycle must be long enough to accommodate the path from one flip-flop through the combinational logic to another flip-flop where it must satisfy the setup-time requirement. [Figure A.11.1](#fig-a-11-1) shows this requirement for a system using rising edge-triggered flip-flops. In such a system the clock period (or cycle time) must be at least as large as
 
 $$
 t _ { \mathrm{prop} } + t _ { \mathrm{combinational} } + t _ { \mathrm{setup} }
@@ -33,7 +33,7 @@ One additional complication that must be considered in edge-triggered designs is
 > [!NOTE] Margin note
 > clock skew The difference in absolute time between the times when two state elements see a clock edge.
 
-Figure A.11.2 illustrates this problem, ignoring setup time and flip-flop propagation delay. To avoid incorrect operation, the clock period is increased to allow for the maximum clock skew. Thus, the clock period must be longer than
+[Figure A.11.2](#fig-a-11-2) illustrates this problem, ignoring setup time and flip-flop propagation delay. To avoid incorrect operation, the clock period is increased to allow for the maximum clock skew. Thus, the clock period must be longer than
 
 $$
 t _ { \mathrm{prop} } + t _ { \mathrm{combinational} } + t _ { \mathrm{setup} } + t _ { \mathrm{skew} }
@@ -56,7 +56,7 @@ Edge-triggered designs have two drawbacks: they require extra logic and they may
 
 ## Level-Sensitive Timing
 
-In level-sensitive timing, the state changes occur at either high or low levels, but they are not instantaneous as they are in an edge-triggered methodology. Because of the noninstantaneous change in state, races can easily occur. To ensure that a levelsensitive design will also work correctly if the clock is slow enough, designers use twophase clocking. Two-phase clocking is a scheme that makes use of two nonoverlapping clock signals. Since the two clocks, typically called $\Phi _ { 1 }$ and $\Phi _ { 2 }$, are nonoverlapping, at most one of the clock signals is high at any given time, as Figure A.11.3 shows. We can use these two clocks to build a system that contains level-sensitive latches but is free from any race conditions, just as the edge-triggered designs were.
+In level-sensitive timing, the state changes occur at either high or low levels, but they are not instantaneous as they are in an edge-triggered methodology. Because of the noninstantaneous change in state, races can easily occur. To ensure that a levelsensitive design will also work correctly if the clock is slow enough, designers use twophase clocking. Two-phase clocking is a scheme that makes use of two nonoverlapping clock signals. Since the two clocks, typically called $\Phi _ { 1 }$ and $\Phi _ { 2 }$, are nonoverlapping, at most one of the clock signals is high at any given time, as [Figure A.11.3](#fig-a-11-3) shows. We can use these two clocks to build a system that contains level-sensitive latches but is free from any race conditions, just as the edge-triggered designs were.
 
 ![](/figures/en/appA/page_873_image_4.svg)
 
@@ -76,13 +76,13 @@ FIGURE A.11.4 A two-phase timing scheme with alternating latches showing how the
 
 The output of a latch is stable on the opposite phase from its C input. Thus, the first block of combinational inputs has a stable input during $\Phi _ { 2 }$ and its output is latched by $\Phi _ { 2 }$. The second (rightmost) combinational block operates in just the opposite fashion, with stable inputs during $\Phi _ { 1 }$. Thus, the delays through the combinational blocks determine the minimum time that the respective clocks must be asserted. The size of the nonoverlapping period is determined by the maximum clock skew and the minimum delay of any logic block.
 
-One simple way to design such a system is to alternate the use of latches that are open on $\Phi _ { 1 }$ with latches that are open on $\Phi _ { 2 }$. Because both clocks are not asserted at the same time, a race cannot occur. If the input to a combinational block is a $\Phi _ { 1 }$ clock, then its output is latched by a $\Phi _ { 2 }$ clock, which is open only during $\Phi _ { 2 }$ when the input latch is closed and hence has a valid output. Figure A.11.4 shows how a system with two-phase timing and alternating latches operates. As in an edgetriggered design, we must pay attention to clock skew, particularly between the two clock phases. By increasing the amount of nonoverlap between the two phases, we can reduce the potential margin of error. Thus, the system is guaranteed to operate correctly if each phase is long enough and if there is large enough nonoverlap between the phases.
+One simple way to design such a system is to alternate the use of latches that are open on $\Phi _ { 1 }$ with latches that are open on $\Phi _ { 2 }$. Because both clocks are not asserted at the same time, a race cannot occur. If the input to a combinational block is a $\Phi _ { 1 }$ clock, then its output is latched by a $\Phi _ { 2 }$ clock, which is open only during $\Phi _ { 2 }$ when the input latch is closed and hence has a valid output. [Figure A.11.4](#fig-a-11-4) shows how a system with two-phase timing and alternating latches operates. As in an edgetriggered design, we must pay attention to clock skew, particularly between the two clock phases. By increasing the amount of nonoverlap between the two phases, we can reduce the potential margin of error. Thus, the system is guaranteed to operate correctly if each phase is long enough and if there is large enough nonoverlap between the phases.
 
 ## Asynchronous Inputs and Synchronizers
 
 By using a single clock or a two-phase clock, we can eliminate race conditions if clock-skew problems are avoided. Unfortunately, it is impractical to make an entire system function with a single clock and still keep the clock skew small. While the CPU may use a single clock, I/O devices will probably have their own clock. An asynchronous device may communicate with the CPU through a series of handshaking steps. To translate the asynchronous input to a synchronous signal that can be used to change the state of a system, we need to use a synchronizer, whose inputs are the asynchronous signal and a clock and whose output is a signal synchronous with the input clock.
 
-Our first attempt to build a synchronizer uses an edge-triggered D flip-flop, whose D input is the asynchronous signal, as Figure A.11.5 shows. Because we communicate with a handshaking protocol, it does not matter whether we detect the asserted state of the asynchronous signal on one clock or the next, since the signal will be held asserted until it is acknowledged. Thus, you might think that this simple structure is enough to sample the signal accurately, which would be the case except for one small problem.
+Our first attempt to build a synchronizer uses an edge-triggered D flip-flop, whose D input is the asynchronous signal, as [Figure A.11.5](#fig-a-11-5) shows. Because we communicate with a handshaking protocol, it does not matter whether we detect the asserted state of the asynchronous signal on one clock or the next, since the signal will be held asserted until it is acknowledged. Thus, you might think that this simple structure is enough to sample the signal accurately, which would be the case except for one small problem.
 
 ![](/figures/en/appA/page_874_image_6.svg)
 
@@ -102,7 +102,7 @@ In a purely synchronous system, synchronizer failure can be avoided by ensuring 
 > [!NOTE] Margin note
 > A situation in which a flip-flop enters a metastable state and where some logic blocks reading the output of the flip-flop see a 0 while others see a 1.
 
-For most flip-flop designs, waiting for a period that is several times longer than the setup time makes the probability of synchronization failure very low. If the clock rate is longer than the potential metastability period (which is likely), then a safe synchronizer can be built with two D flip-flops, as Figure A.11.6 shows. If you are interested in reading more about these problems, look into the references.
+For most flip-flop designs, waiting for a period that is several times longer than the setup time makes the probability of synchronization failure very low. If the clock rate is longer than the potential metastability period (which is likely), then a safe synchronizer can be built with two D flip-flops, as [Figure A.11.6](#fig-a-11-6) shows. If you are interested in reading more about these problems, look into the references.
 
 ![](/figures/en/appA/page_875_image_7.svg)
 

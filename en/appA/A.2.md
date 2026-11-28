@@ -5,7 +5,7 @@ The electronics inside a modern computer are digital. Digital electronics operat
 > [!NOTE] Margin note
 > asserted signal: A signal that is (logically) true, or 1.
 
-Logic blocks are categorized as one of two types, depending on whether they contain memory. Blocks without memory are called combinational; the output of a combinational block depends only on the current input. In blocks with memory, the outputs can depend on both the inputs and the value stored in memory, which is called the state of the logic block. In this section and the next, we will focus only on **combinational logic**. After introducing different memory elements in Section A.8, we will describe how **sequential logic**, which is logic including state, is designed.
+Logic blocks are categorized as one of two types, depending on whether they contain memory. Blocks without memory are called combinational; the output of a combinational block depends only on the current input. In blocks with memory, the outputs can depend on both the inputs and the value stored in memory, which is called the state of the logic block. In this section and the next, we will focus only on **combinational logic**. After introducing different memory elements in [Section A.8](./A.8.md), we will describe how **sequential logic**, which is logic including state, is designed.
 
 > [!NOTE] Margin note
 > deasserted signal: A signal that is (logically) false, or 0.
@@ -38,7 +38,7 @@ The truth table will contain $2^{3} = 8$ entries. Here it is:
 | 1 | 1 | 0 | 1 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 1 |
 
-Truth tables can completely describe any combinational logic function; however, they grow in size quickly and may not be easy to understand. Sometimes we want to construct a logic function that will be 0 for many input combinations, and we use a shorthand of specifying only the truth table entries for the nonzero outputs. This approach is used in Chapter 4 and **Appendix C**.
+Truth tables can completely describe any combinational logic function; however, they grow in size quickly and may not be easy to understand. Sometimes we want to construct a logic function that will be 0 for many input combinations, and we use a shorthand of specifying only the truth table entries for the nonzero outputs. This approach is used in [Chapter 4](../ch04/index.md) and **[Appendix C](../appC/index.md)**.
 
 **EXAMPLE**
 
@@ -119,9 +119,9 @@ assign D = A | B | C;
 assign F = A & B & C;
 ```
 
-Logic blocks are built from **gates** that implement basic logic functions. For example, an AND gate implements the AND function, and an OR gate implements the OR function. Since both AND and OR are commutative and associative, an AND or an OR gate can have multiple inputs, with the output equal to the AND or OR of all the inputs. The logical function NOT is implemented with an inverter that always has a single input. The standard representation of these three logic building blocks is shown in Figure A.2.1.
+Logic blocks are built from **gates** that implement basic logic functions. For example, an AND gate implements the AND function, and an OR gate implements the OR function. Since both AND and OR are commutative and associative, an AND or an OR gate can have multiple inputs, with the output equal to the AND or OR of all the inputs. The logical function NOT is implemented with an inverter that always has a single input. The standard representation of these three logic building blocks is shown in [Figure A.2.1](#fig-a-2-1).
 
-Rather than draw inverters explicitly, a common practice is to add “bubbles” to the inputs or outputs of a gate to cause the logic value on that input line or output line to <u>be in</u>verted. For example, Figure A.2.2 shows the logic diagram for the function ${ \overline { { A } } } + B,$ using explicit inverters on the left and bubbled inputs and outputs on the right.
+Rather than draw inverters explicitly, a common practice is to add “bubbles” to the inputs or outputs of a gate to cause the logic value on that input line or output line to <u>be in</u>verted. For example, [Figure A.2.2](#fig-a-2-2) shows the logic diagram for the function ${ \overline { { A } } } + B,$ using explicit inverters on the left and bubbled inputs and outputs on the right.
 
 Any logical function can be constructed using AND gates, OR gates, and inversion; several of the exercises give you the opportunity to try implementing some common logic functions with gates. In the next section, we’ll see how an implementation of any logic function can be constructed using this knowledge.
 
