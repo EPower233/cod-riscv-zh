@@ -121,23 +121,34 @@
 }
 
 /* Tufte-style side-margin notes when `.book-sidenotes` toggle is active */
-@media (min-width: 960px) {
-  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container {
-    max-width: 960px !important;
+@media (min-width: 960px) and (max-width: 1279px) {
+  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container:has(.book-margin-note) {
+    max-width: 960px;
   }
+}
 
-  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc {
+@media (min-width: 1280px) {
+  /* Respect Teek's layout-switch modes (fullWidth / bothWidthAdjustable own `.content-container`
+     max-width via `--tk-full-width-max-width` / `--tk-doc-max-width`). Only widen VitePress's
+     default 688px container in original / sidebar-only modes when margin notes actually exist. */
+  html.book-sidenotes:not(.bilingual-split):not([layout-mode="fullWidth"]):not([layout-mode="bothWidthAdjustable"]) .VPDoc .content-container:has(.book-margin-note) {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 960px) {
+  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc:has(.book-margin-note) {
     padding-right: 236px;
     position: relative;
   }
 
-  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc::after {
+  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc:has(.book-margin-note)::after {
     content: "";
     display: table;
     clear: both;
   }
 
-  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc :is(h1, h2) {
+  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc:has(.book-margin-note) :is(h1, h2) {
     clear: right;
   }
 
@@ -159,19 +170,19 @@
 }
 
 @media (min-width: 1280px) {
-  html.book-sidenotes.bilingual-split .VPDoc .content-container .main .vp-doc,
-  html.book-sidenotes.bilingual-split .VPDoc .content-container .bilingual-peer-pane {
+  html.book-sidenotes.bilingual-split .VPDoc .content-container .main .vp-doc:has(.book-margin-note),
+  html.book-sidenotes.bilingual-split .VPDoc .content-container .bilingual-peer-pane:has(.book-margin-note) {
     padding-right: 192px;
     overflow-x: hidden;
   }
 
-  html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane)::after {
+  html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane):has(.book-margin-note)::after {
     content: "";
     display: table;
     clear: both;
   }
 
-  html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane) :is(h1, h2) {
+  html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane):has(.book-margin-note) :is(h1, h2) {
     clear: right;
   }
 
