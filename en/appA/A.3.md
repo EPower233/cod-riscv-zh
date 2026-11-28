@@ -17,7 +17,7 @@ a. A 3-bit decoder
 
 b. The truth table for a 3-bit decoder
 
-<div class="figure-caption" id="fig-A-3-1">
+<div class="figure-caption" id="fig-a-3-1">
 
 FIGURE A.3.1 A 3-bit decoder has three inputs, called 12, 11, and 10, and $2^{3} = 8$ outputs, called Out0 to Out7. Only the output corresponding to the binary value of the input is true, as shown in the truth table. The label 3 on the input to the decoder says that the input signal is 3 bits wide.
 
@@ -25,7 +25,7 @@ FIGURE A.3.1 A 3-bit decoder has three inputs, called 12, 11, and 10, and $2^{3}
 
 ![](/figures/en/appA/page_809_image_2.svg)
 
-<div class="figure-caption" id="fig-A-3-2">
+<div class="figure-caption" id="fig-a-3-2">
 
 FIGURE A.3.2 A two-input multiplexor on the left and its implementation with gates on the right. The multiplexor has two data inputs (A and B), which are labeled 0 and 1, and one selector input (S), as well as an output C. Implementing multiplexors in Verilog requires a little more work, especially when they are wider than two inputs. We show how to do this beginning on page A-23.
 

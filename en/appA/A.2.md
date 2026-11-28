@@ -113,6 +113,12 @@ assign E = (A & (B ^ C)) | (B & C & ~A);
 ```
 
 This is another way to describe this function. D and F have even simpler representations, just like the corresponding C code:
+
+```verilog
+assign D = A | B | C;
+assign F = A & B & C;
+```
+
 Logic blocks are built from **gates** that implement basic logic functions. For example, an AND gate implements the AND function, and an OR gate implements the OR function. Since both AND and OR are commutative and associative, an AND or an OR gate can have multiple inputs, with the output equal to the AND or OR of all the inputs. The logical function NOT is implemented with an inverter that always has a single input. The standard representation of these three logic building blocks is shown in Figure A.2.1.
 
 Rather than draw inverters explicitly, a common practice is to add “bubbles” to the inputs or outputs of a gate to cause the logic value on that input line or output line to <u>be in</u>verted. For example, Figure A.2.2 shows the logic diagram for the function ${ \overline { { A } } } + B,$ using explicit inverters on the left and bubbled inputs and outputs on the right.

@@ -134,11 +134,13 @@ This more general notation is useful in creating wider adders.
 
 **A.30** [15] &lt;§A.6&gt; This exercise is similar to Exercises A.28 and A.29, but this time calculate the relative speeds of a 64-bit adder using ripple carry only, ripple carry of 4-bit groups that use carry lookahead, ripple carry of 16-bit groups that use carry lookahead, and the carry-lookahead scheme from Exercise A.27.
 
-**A.31** [10] $< \$A.6 >$ Instead of thinking of an adder as a device that adds two numbers and then links the carries together, we can think of the adder as a hardware device that can add three inputs together (ai, bi, ci) and produce two outputs $( s, c _ { { } _ { i \; + \; 1 } } )$. When adding two numbers together, there is little we can do with this observation. When we are adding more than two operands, it is possible to reduce the cost of the carry. The idea is to form two independent sums, called $\mathsf { S } ^ { \prime }$ (sum bits) and $\mathrm { C ^ { \prime } }$ (carry bits). At the end of the process, we need to add C′ and S′ together using a normal adder. This technique of delaying carry propagation until the end of a sum of numbers is called carry save addition. The block drawing on the lower right of Figure A.14.1 (see below) shows the organization, with two levels of carry save adders connected by a single normal adder.
-
-Calculate the delays to add four 16-bit numbers using full carry-lookahead adders versus carry save with a carry-lookahead adder forming the final sum. (The time unit T in Exercise A.28 is the same.)
-
 ![](/figures/en/appA/page_883_image_2.svg)
+
+<div class="figure-caption" id="fig-a-14-1">
+
+FIGURE A.14.1 Ripple-carry versus carry-save addition of four 4-bit numbers (bit-level detail on the left, high-level block organization on the right).
+
+</div>
 
 **A.31** [10] <§A.6> We can think of an adder as a hardware device that adds three inputs $(a_{i}, b_{i}, c_{i})$ and produces two outputs $(s, c_{i+1})$ (rather than a device that adds two numbers and links the carries together). This idea may not help much when adding just two numbers, but it can reduce carry overhead when adding more than two operands. The idea is to construct two independent sums called $S^{\prime}$ (sum) and $C^{\prime}$ (carry). At the end of the process, a regular adder must be used to add $C^{\prime}$ and $S^{\prime}$. This technique, which delays carry propagation until the final stage of addition, is called carry-save addition. Figure A.14.1 shows this structure in the lower right box diagram, where two levels of carry save adders are connected by a regular adder. For adding four 16-bit numbers, calculate the delay using both full carry lookahead adders and carry save adders with carry lookahead (used to form the final accumulated sum). (The time unit T is the same as in A.28.)
 

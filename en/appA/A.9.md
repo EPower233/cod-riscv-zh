@@ -46,7 +46,11 @@ FIGURE A.9.3 The basic structure of a 4 × 2 SRAM consists of a decoder that sel
 
 ![](/figures/en/appA/page_860_image_0.svg)
 
-obably use an even larger number of blocks, each some el decode that would need either an enormous decoder or a gigantic multiplexor. In practice, a × 1024 arrays; then a set of multiplexors is used to select 1 bit from each 1024-bit-wide arra cal organization of a 4M × 8 SRAM as an array of 4K × 1024 arrays. The first
+<div class="figure-caption" id="fig-a-9-4">
+
+FIGURE A.9.4 Typical organization of a 4M × 8 SRAM using eight 4K × 1024 arrays, with a first-level row decoder and a set of multiplexors selecting 1 bit from each 1024-bit-wide array.
+
+</div>
 
 ## DRAMs
 

@@ -128,11 +128,18 @@ endmodule
 
 图 A-8-10 中的代码实现了一个简单时钟，时钟维持高或低电平一个模拟单元，然后切换状态。我们使用延迟功能和阻塞赋值来实现时钟。
 
+```verilog
+reg clock;
+always #1 clock = ~clock;
+```
+
 <div class="figure-caption" id="fig-a-8-10">
 
-图 A-8-10 时钟描述接下来，我们必须能够指定边沿触发寄存器的操作。在 Verilog 中，这是通过使用 always 块上的敏感列表，以及符号 posedge 或 negedge 指定二进制变量的正边沿或负边沿触发来完成的。因此，下面的 Verilog 代码会令寄存器 A 在正边沿时钟写入值 b:
+图 A-8-10 时钟描述
 
 </div>
+
+接下来，我们必须能够指定边沿触发寄存器的操作。在 Verilog 中，这是通过使用 always 块上的敏感列表，以及符号 posedge 或 negedge 指定二进制变量的正边沿或负边沿触发来完成的。因此，下面的 Verilog 代码会令寄存器 A 在正边沿时钟写入值 b:
 
 always @(posedge clock) A <= b;
 

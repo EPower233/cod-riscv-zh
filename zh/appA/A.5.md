@@ -151,15 +151,11 @@ $$
 
 ![](/figures/zh/appA/loc_page_832_image_2.svg)
 
+![](/figures/en/appA/page_832_image_3.svg)
+
 <div class="figure-caption" id="fig-a-5-10">
 
 图 A-5-10a）实现与、或、a+b 或者 $a + \overline {b}$ 加法的 1 位 ALU；b）带有最高有效位的 1 位 ALU。上图包含一个实现小于比较置位操作的直接输入（见图 A-5-11）；下图有一个实现小于比较的来自加法器的直接输出，称为 set（见附录末练习 A.24，了解如何用更少的输入计算溢出）
-
-</div>
-
-<div class="figure-caption">
-
-图 A-5-10a）实现与、或、$a + b$ 或者 $a + \overline{b}$ 加法的 1 位 ALU；b）带有最高有效位的 1 位 $\mathrm{ALU_{o}}$ 上图包含一个实现小于比较置位操作的直接输入（见图 A-5-11）；下图有一个实现小于比较的来自加法器的直接输出，称为 set（见附录末练习 A.24，了解如何用更少的输入计算溢出）（续）
 
 </div>
 

@@ -142,7 +142,11 @@ reg clock;
 always #1 clock = ~clock;
 ```
 
-**FIGURE A.8.10 A specification of a clock.**
+<div class="figure-caption" id="fig-a-8-10">
+
+FIGURE A.8.10 A specification of a clock.
+
+</div>
 
 Next, we must be able to specify the operation of an edge-triggered register. In Verilog, this is done by using the sensitivity list on an always block and specifying as a trigger either the positive or negative edge of a binary variable with the notation posedge or negedge, respectively. Hence, the following Verilog code causes register A to be written with the value b at the positive edge clock:
 

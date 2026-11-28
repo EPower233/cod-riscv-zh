@@ -156,6 +156,11 @@ FIGURE A.6.3 Four 4-bit ALUs using carry lookahead to form a 16-bit adder. Note 
 
 Determine the gi, pi, Pi, and Gi values of these two 16-bit numbers:
 
+```text
+a: 0001 1010 0011 0011₂
+b: 1110 0101 1110 1011₂
+```
+
 Also, what is CarryOut15 (C4)?
 
 **ANSWER**
