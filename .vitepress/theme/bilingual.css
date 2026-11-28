@@ -148,10 +148,6 @@
     clear: both;
   }
 
-  html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc:has(.book-margin-note) :is(h1, h2) {
-    clear: right;
-  }
-
   html.book-sidenotes:not(.bilingual-split) .VPDoc .content-container .main .vp-doc .book-margin-note {
     float: right;
     clear: right;
@@ -180,10 +176,6 @@
     content: "";
     display: table;
     clear: both;
-  }
-
-  html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane):has(.book-margin-note) :is(h1, h2) {
-    clear: right;
   }
 
   html.book-sidenotes.bilingual-split .VPDoc .content-container :is(.main .vp-doc, .bilingual-peer-pane) .book-margin-note {

@@ -10,6 +10,8 @@ html.dark {
   display: block;
   margin: 1rem auto;
   max-width: 100%;
+  max-height: 75vh;
+  width: auto;
   height: auto;
 }
 
@@ -20,48 +22,75 @@ html.dark {
   overscroll-behavior-inline: contain;
 }
 
-.vp-doc .book-table > table {
+.vp-doc .book-table > table,
+.vp-doc table {
   display: table;
   width: auto;
   max-width: 100%;
-  margin: 0;
+  margin: 0 auto;
   overflow: visible;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-.vp-doc .book-table :is(th, td) {
-  min-width: 0;
-  padding: 6px 9px;
+.vp-doc .book-table tr,
+.vp-doc table tr {
+  border-top: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+}
+
+.vp-doc .book-table thead tr,
+.vp-doc table thead tr {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .book-table tbody tr:nth-child(2n),
+.vp-doc table tbody tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .book-table :is(th, td),
+.vp-doc table :is(th, td) {
+  min-width: 3em;
+  padding: 8px 14px;
   font-size: 1rem;
-  vertical-align: top;
+  line-height: 1.55;
+  border: 1px solid var(--vp-c-divider);
+  vertical-align: middle;
   white-space: normal;
   overflow-wrap: break-word;
 }
 
-.vp-doc table :is(th, td) {
-  font-size: 1rem;
+.vp-doc .book-table th,
+.vp-doc table th {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  text-align: center;
+  min-width: 3.6em;
 }
 
 .vp-doc .book-table--comparison > table {
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 /* Prevent empty table cells from collapsing narrower than populated sibling cells. */
 .vp-doc :is(.book-table, table) :is(th, td):empty::after {
   content: "\00a0";
   display: inline-block;
-  min-width: 2em;
+  min-width: 2.2em;
 }
 
-/* Keep uniform short-cell block/slot layout tables (e.g. disk block grids) equal width across rows. */
+/* Short-cell truth tables, bitfield tables, and ROM grids: crisp centered columns without squishing headers. */
 .vp-doc .book-table--grid > table {
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 .vp-doc .book-table--grid :is(th, td) {
-  width: 3em;
-  min-width: 3em;
+  min-width: 3.2em;
+  padding: 6px 12px;
   text-align: center;
+  white-space: nowrap;
 }
 
 .vp-doc .book-table :is(th, td) code {

@@ -56,6 +56,10 @@ export default function readableTables(md: MarkdownRenderer) {
   }
   renderer.rules.html_block = (tokens, index, options, env, self) => {
     const html = htmlBlock?.(tokens, index, options, env, self) ?? tokens[index].content
-    return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, '<div class="book-table">$&</div>')
+    return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tbl) => {
+      const cells = [...tbl.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => m[1].replace(/<[^>]+>/g, '').trim())
+      const isShortGrid = cells.length >= 8 && cells.every(c => c.length <= 6)
+      return `<div class="book-table${isShortGrid ? ' book-table--grid' : ''}">${tbl}</div>`
+    })
   }
 }
