@@ -31,9 +31,14 @@ html.dark {
 .vp-doc .book-table :is(th, td) {
   min-width: 0;
   padding: 6px 9px;
+  font-size: 1rem;
   vertical-align: top;
   white-space: normal;
   overflow-wrap: break-word;
+}
+
+.vp-doc table :is(th, td) {
+  font-size: 1rem;
 }
 
 .vp-doc .book-table--comparison > table {
@@ -105,4 +110,23 @@ html.dark {
 
 .vp-doc .figure-caption > p {
   margin: 0;
+}
+
+/* Match callout boxes and blockquotes to body font size (1rem) */
+.vp-doc .custom-block,
+.vp-doc .custom-block p,
+.vp-doc .custom-block li,
+.vp-doc blockquote,
+.vp-doc blockquote p,
+.vp-doc blockquote li {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-size: 1.02rem;
+}
+
+.vp-doc blockquote {
+  color: var(--vp-c-text-1);
 }
