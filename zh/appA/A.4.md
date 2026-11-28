@@ -106,10 +106,10 @@ Verilog 程序由一组模块构成，模块可以表示任何内容，小到逻
 
 ```verilog
 module half_adder (A,B,Sum,Carry);
-input A,B; //two 1-bit inputs
-output Sum, Carry; //two 1-bit outputs
-assign Sum = A ^ B; //sum is A xor B
-assign Carry = A & B; //Carry is A and B
+    input A,B; //two 1-bit inputs
+    output Sum, Carry; //two 1-bit outputs
+    assign Sum = A ^ B; //sum is A xor B
+    assign Carry = A & B; //Carry is A and B
 endmodule
 ```
 
@@ -128,7 +128,7 @@ always 块定义了一个信号可选列表，这些信号对于语句块来说�
 
 ```verilog
 always @(list of signals that cause reevaluation) begin
-Verilog statements including assignments and other control statements end
+    Verilog statements including assignments and other control statements end
 ```
 
 reg 变量只能在 always 块中用过程赋值语句（区别于前面的连续赋值）进行赋值。但有两种不同类型的过程语句。赋值运算符=的执行类似于 C；计算等号右侧，并赋值给左侧。此外，还和 C 语言赋值语句的执行一致：即在下一条语句执行之前完成本条指令的执行。因此，赋值运算符=称作阻塞赋值（blocking assignment）。这种阻塞对于时序逻辑的生成很有用，稍后再做讲解。另一种赋值形式（非阻塞，nonblocking）用<=表示。在非阻塞赋值中，always 块所有赋值语句右侧同时进行运算，且赋值也都同时进行。作为使用 always 块实现的第一个组合逻辑示例，图 A-4-2 给出了 4 选 1 多选器的实现，使用了 case 结构使编写更加容易。case 构造类似于 C 语言的 switch 语句。图 A-4-3 给出了 RISC-V ALU 的定义，其中也使用了 case 语句。
@@ -154,16 +154,16 @@ reg 变量只能在 always 块中用过程赋值语句（区别于前面的连�
 
 ```verilog
 module Mult4to1 (In1,In2,In3,In4,Sel,Out);
-input [31:0] In1, In2, In3, In4; //four 32-bit inputs
-input [1:0] Sel; //selector signal
-output reg [31:0] Out; //32-bit output
-always @(In1, In2, In3, In4, Sel)
-case (Sel) // a 4->1 multiplexor
-0: Out <= In1;
-1: Out <= In2;
-2: Out <= In3;
-default: Out <= In4;
-endcase
+    input [31:0] In1, In2, In3, In4; //four 32-bit inputs
+    input [1:0] Sel; //selector signal
+    output reg [31:0] Out; //32-bit output
+    always @(In1, In2, In3, In4, Sel)
+    case (Sel) // a 4->1 multiplexor
+        0: Out <= In1;
+        1: Out <= In2;
+        2: Out <= In3;
+        default: Out <= In4;
+    endcase
 endmodule
 ```
 
@@ -171,21 +171,21 @@ endmodule
 
 ```verilog
 module RISCVALU (ALUctl, A, B, ALUOut, Zero);
-input [3:0] ALUctl;
-input [31:0] A,B;
-output reg [31:0] ALUOut;
-output Zero;
-assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0; goes anywhere
-always @(ALUctl, A, B) //reevaluate if these change
-case(ALUctl)
-0: ALUOut <= A & B;
-1: ALUOut <= A | B;
-2: ALUOut <= A + B;
-6: ALUOut <= A - B;
-7: ALUOut <= A < B ? 1:0;
-12: ALUOut <= ~(A | B); // result is nor
-default: ALUOut <= 0; //default to 0, should not happen;
-endcase
+    input [3:0] ALUctl;
+    input [31:0] A,B;
+    output reg [31:0] ALUOut;
+    output Zero;
+    assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0; goes anywhere
+    always @(ALUctl, A, B) //reevaluate if these change
+    case(ALUctl)
+        0: ALUOut <= A & B;
+        1: ALUOut <= A | B;
+        2: ALUOut <= A + B;
+        6: ALUOut <= A - B;
+        7: ALUOut <= A < B ? 1:0;
+        12: ALUOut <= ~(A | B); // result is nor
+        default: ALUOut <= 0; //default to 0, should not happen;
+    endcase
 endmodule
 ```
 

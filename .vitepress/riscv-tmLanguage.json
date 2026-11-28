@@ -1,0 +1,111 @@
+{
+  "name": "riscv",
+  "scopeName": "source.riscv",
+  "displayName": "RISC-V Assembly",
+  "aliases": ["rv32", "rv64", "riscv-asm"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#labels" },
+    { "include": "#directives" },
+    { "include": "#instructions" },
+    { "include": "#registers" },
+    { "include": "#numbers" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.riscv",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.number-sign.riscv",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.block.riscv",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.riscv",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.riscv", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.function.label.riscv",
+          "match": "(?:^|(?<=\\s))[A-Za-z_.][A-Za-z0-9_.$]*:"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.riscv",
+          "match": "(?:^|(?<=\\s))\\.(?:text|data|rodata|bss|section|globl|global|local|align|balign|p2align|byte|half|word|dword|quad|float|double|ascii|asciz|string|space|zero|equ|set|option|attribute|file|ident|size|type)\\b"
+        }
+      ]
+    },
+    "instructions": {
+      "patterns": [
+        {
+          "name": "keyword.control.branch.riscv",
+          "match": "(?i)\\b(?:beq|bne|blt|bge|bltu|bgeu|beqz|bnez|blez|bgez|bltz|bgtz|bgt|ble|bgtu|bleu|jal|jalr|j|jr|ret|call|tail|ecall|ebreak|mret|sret|uret|wfi)\\b"
+        },
+        {
+          "name": "keyword.operator.memory.riscv",
+          "match": "(?i)\\b(?:lb|lh|lw|ld|lbu|lhu|lwu|sb|sh|sw|sd|flw|fld|fsw|fsd|lr\\.[wd](?:\\.aq|\\.rl|\\.aqrl)?|sc\\.[wd](?:\\.aq|\\.rl|\\.aqrl)?|amo(?:swap|add|xor|and|or|min|max|minu|maxu)\\.[wd](?:\\.aq|\\.rl|\\.aqrl)?|fence(?:\\.i|\\.tso)?|vle(?:8|16|32|64)?\\.v|vse(?:8|16|32|64)?\\.v|vlse(?:8|16|32|64)?\\.v|vsse(?:8|16|32|64)?\\.v)\\b"
+        },
+        {
+          "name": "support.function.mnemonic.riscv",
+          "match": "(?i)\\b(?:add|addi|addw|addiw|sub|subw|mul|mulh|mulhsu|mulhu|mulw|div|divu|divw|divuw|rem|remu|remw|remuw|and|andi|or|ori|xor|xori|sll|slli|sllw|slliw|srl|srli|srlw|srliw|sra|srai|sraw|sraiw|slt|slti|sltu|sltiu|lui|auipc|nop|li|la|mv|not|neg|negw|seqz|snez|sltz|sgtz|csrr[wsc]i?|csrr|csrw|csrs|csrc|f(?:add|sub|mul|div|sqrt|min|max|madd|msub|nmadd|nmsub|sgnj|sgnjn|sgnjx|eq|lt|le|class)\\.[sd]|fcvt\\.(?:[sd]\\.[wl]u?|[wl]u?\\.[sd]|s\\.d|d\\.s)|fmv\\.(?:[sd]|x\\.w|w\\.x|x\\.d|d\\.x)|fneg\\.[sd]|fabs\\.[sd]|vsetvli?|vsetivli|v(?:f?add|f?sub|f?mul|f?div|f?macc|f?madd)\\.(?:vv|vx|vi|vf|wv|wx|wf))\\b"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "name": "variable.other.register.riscv",
+          "match": "\\b(?:x(?:3[01]|[12][0-9]|[0-9])|f(?:3[01]|[12][0-9]|[0-9])|v(?:3[01]|[12][0-9]|[0-9])|zero|ra|sp|gp|tp|fp|pc|t[0-6]|s(?:1[01]|[0-9])|a[0-7]|ft(?:1[01]|[0-9])|fs(?:1[01]|[0-9])|fa[0-7])\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.riscv",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.riscv",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.riscv",
+          "match": "(?<![A-Za-z0-9_])-?\\b\\d+\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.riscv",
+          "match": "[,()]"
+        }
+      ]
+    }
+  }
+}

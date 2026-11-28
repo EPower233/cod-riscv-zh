@@ -110,10 +110,10 @@ A continuous assignment, which is indicated with the keyword assign, acts like a
 
 ```verilog
 module half_adder (A,B,Sum,Carry);
-input A,B; //two 1-bit inputs
-output Sum, Carry; //two 1-bit outputs
-assign Sum = A ^ B; //sum is A xor B
-assign Carry = A & B; //Carry is A and B
+    input A,B; //two 1-bit inputs
+    output Sum, Carry; //two 1-bit outputs
+    assign Sum = A ^ B; //sum is A xor B
+    assign Carry = A & B; //Carry is A and B
 endmodule
 ```
 
@@ -132,7 +132,7 @@ An always block specifies an optional list of signals on which the block is sens
 
 ```verilog
 always @(list of signals that cause reevaluation) begin
-Verilog statements including assignments and other control statements end
+    Verilog statements including assignments and other control statements end
 ```
 
 Reg variables may only be assigned inside an always block, using a procedural assignment statement (as distinguished from continuous assignment we saw earlier). There are, however, two different types of procedural assignments. The assignment operator = executes as it does in C; the right-hand side is evaluated, and the left-hand side is assigned the value. Furthermore, it executes like the normal C assignment statement: that is, it is completed before the next statement is executed. Hence, the assignment operator = has the name **blocking assignment**. This blocking can be useful in the generation of sequential logic, and we will return to it shortly. The other form of assignment (**nonblocking**) is indicated by <=. In nonblocking assignment, all right-hand sides of the assignments in an always group are evaluated and the assignments are done simultaneously. As a first example of combinational logic implemented using an always block, Figure A.4.2 shows the implementation of a 4-to-1 multiplexor, which uses a case construct to make it easy to write. The case construct looks like a C switch statement. Figure A.4.3 shows a definition of a RISC-V ALU, which also uses a case statement.
@@ -158,16 +158,16 @@ The last of these is the easiest to overlook; read through the example in Figure
 
 ```verilog
 module Mult4to1 (In1,In2,In3,In4,Sel,Out);
-input [31:0] In1, In2, In3, In4; //four 32-bit inputs
-input [1:0] Sel; //selector signal
-output reg [31:0] Out; //32-bit output
-always @(In1, In2, In3, In4, Sel)
-case (Sel) // a 4->1 multiplexor
-0: Out <= In1;
-1: Out <= In2;
-2: Out <= In3;
-default: Out <= In4;
-endcase
+    input [31:0] In1, In2, In3, In4; //four 32-bit inputs
+    input [1:0] Sel; //selector signal
+    output reg [31:0] Out; //32-bit output
+    always @(In1, In2, In3, In4, Sel)
+    case (Sel) // a 4->1 multiplexor
+        0: Out <= In1;
+        1: Out <= In2;
+        2: Out <= In3;
+        default: Out <= In4;
+    endcase
 endmodule
 ```
 
@@ -175,21 +175,21 @@ endmodule
 
 ```verilog
 module RISCVALU (ALUctl, A, B, ALUOut, Zero);
-input [3:0] ALUctl;
-input [31:0] A,B;
-output reg [31:0] ALUOut;
-output Zero;
-assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0; goes anywhere
-always @(ALUctl, A, B) //reevaluate if these change
-case (ALUctl)
-0: ALUOut <= A & B;
-1: ALUOut <= A | B;
-2: ALUOut <= A + B;
-6: ALUOut <= A - B;
-7: ALUOut <= A < B ? 1:0;
-12: ALUOut <= ~(A | B); // result is nor
-default: ALUOut <= 0; //default to 0, should not happen;
-endcase
+    input [3:0] ALUctl;
+    input [31:0] A,B;
+    output reg [31:0] ALUOut;
+    output Zero;
+    assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0; goes anywhere
+    always @(ALUctl, A, B) //reevaluate if these change
+    case (ALUctl)
+        0: ALUOut <= A & B;
+        1: ALUOut <= A | B;
+        2: ALUOut <= A + B;
+        6: ALUOut <= A - B;
+        7: ALUOut <= A < B ? 1:0;
+        12: ALUOut <= ~(A | B); // result is nor
+        default: ALUOut <= 0; //default to 0, should not happen;
+    endcase
 endmodule
 ```
 

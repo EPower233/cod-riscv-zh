@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="252" viewBox="0 0 384 126">
+<style>
+  :root {
+    --fg: #1f2328;
+    --bg-surface: #ffffff;
+    --header-bg: #2b8cbe;
+    --header-fg: #ffffff;
+    --border: #57606a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3;
+      --bg-surface: #1b1f24;
+      --header-bg: #1e6b91;
+      --header-fg: #f0f6fc;
+      --border: #7d8590;
+    }
+  }
+  text { font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+</style>
+<rect width="384" height="126" fill="var(--bg-surface)" rx="4"/>
+<!-- Header -->
+<rect x="6" y="6" width="372" height="32" fill="var(--header-bg)" rx="2"/>
+<text x="41" y="19" font-size="8.2" font-weight="700" fill="var(--header-fg)" text-anchor="middle">名称</text>
+<text x="41" y="31" font-size="7.2" font-weight="600" fill="var(--header-fg)" text-anchor="middle">（位位置）</text>
+<text x="228" y="18" font-size="8.5" font-weight="700" fill="var(--header-fg)" text-anchor="middle">字段</text>
+<g font-size="7.6" font-weight="700" fill="var(--header-fg)" text-anchor="middle">
+  <text x="114" y="32">31:25</text>
+  <text x="169" y="32">24:20</text>
+  <text x="216" y="32">19:15</text>
+  <text x="256" y="32">14:12</text>
+  <text x="296" y="32">11:7</text>
+  <text x="348" y="32">6:0</text>
+</g>
+<!-- Rows -->
+<g stroke="var(--border)" stroke-width="0.7" fill="none">
+  <!-- (a) R-type -->
+  <rect x="78" y="45" width="72" height="15"/><rect x="150" y="45" width="43" height="15"/>
+  <rect x="193" y="45" width="44" height="15"/><rect x="237" y="45" width="38" height="15"/>
+  <rect x="275" y="45" width="43" height="15"/><rect x="318" y="45" width="60" height="15"/>
+  <!-- (b) I-type -->
+  <rect x="78" y="66" width="115" height="15"/>
+  <rect x="193" y="66" width="44" height="15"/><rect x="237" y="66" width="38" height="15"/>
+  <rect x="275" y="66" width="43" height="15"/><rect x="318" y="66" width="60" height="15"/>
+  <!-- (c) S-type -->
+  <rect x="78" y="87" width="72" height="15"/><rect x="150" y="87" width="43" height="15"/>
+  <rect x="193" y="87" width="44" height="15"/><rect x="237" y="87" width="38" height="15"/>
+  <rect x="275" y="87" width="43" height="15"/><rect x="318" y="87" width="60" height="15"/>
+  <!-- (d) SB-type -->
+  <rect x="78" y="106" width="72" height="15"/><rect x="150" y="106" width="43" height="15"/>
+  <rect x="193" y="106" width="44" height="15"/><rect x="237" y="106" width="38" height="15"/>
+  <rect x="275" y="106" width="43" height="15"/><rect x="318" y="106" width="60" height="15"/>
+</g>
+<g font-size="7.8" fill="var(--fg)" text-anchor="middle">
+  <!-- Row labels -->
+  <text x="12" y="55" text-anchor="start">(a) R 型</text>
+  <text x="12" y="76" text-anchor="start">(b) I 型</text>
+  <text x="12" y="97" text-anchor="start">(c) S 型</text>
+  <text x="12" y="116" text-anchor="start">(d) SB 型</text>
+  <!-- Row (a) -->
+  <text x="114" y="55.5">funct7</text><text x="171.5" y="55.5">rs2</text>
+  <text x="215" y="55.5">rs1</text><text x="256" y="55.5">funct3</text>
+  <text x="296.5" y="55.5">rd</text><text x="348" y="55.5">opcode</text>
+  <!-- Row (b) -->
+  <text x="135.5" y="76.5">immediate[11:0]</text>
+  <text x="215" y="76.5">rs1</text><text x="256" y="76.5">funct3</text>
+  <text x="296.5" y="76.5">rd</text><text x="348" y="76.5">opcode</text>
+  <!-- Row (c) -->
+  <text x="114" y="97.5">immed[11:5]</text><text x="171.5" y="97.5">rs2</text>
+  <text x="215" y="97.5">rs1</text><text x="256" y="97.5">funct3</text>
+  <text x="296.5" y="97.5">immed[4:0]</text><text x="348" y="97.5">opcode</text>
+  <!-- Row (d) -->
+  <text x="114" y="116.5">immed[12,10:5]</text><text x="171.5" y="116.5">rs2</text>
+  <text x="215" y="116.5">rs1</text><text x="256" y="116.5">funct3</text>
+  <text x="296.5" y="116.5" font-size="6.0">immed[4:1,11]</text><text x="348" y="116.5">opcode</text>
+</g>
+</svg>

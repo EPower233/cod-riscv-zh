@@ -174,131 +174,136 @@
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--accent-1)" stroke-opacity="1" stroke-miterlimit="4" d="M -0.00191219 0.00148632 C -0.00191219 34.62404 28.068196 62.690215 62.69075 62.690215 C 97.313303 62.690215 125.383412 34.62404 125.383412 0.00148632 C 125.383412 -34.621067 97.313303 -62.691176 62.69075 -62.691176 C 28.068196 -62.691176 -0.00191219 -34.621067 -0.00191219 0.00148632 Z M -0.00191219 0.00148632 " transform="matrix(0.993188, 0, 0, -0.993188, 6.384712, 67.774914)"/>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="35.509167" y="28.399463"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="39.64391" y="25.281248"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-2-0" x="43.283945" y="23.008237"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-3-0" x="47.171384" y="21.059205"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-4-0" x="48.747475" y="20.365661"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-5-0" x="50.319692" y="19.701317"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-6-0" x="53.96956" y="18.455462"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-7-0" x="58.169257" y="17.435557"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-8-0" x="60.287927" y="17.047617"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-9-0" x="61.963932" y="16.76148"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-10-0" x="66.231563" y="16.414758"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-11-0" x="70.560772" y="16.401647"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-12-0" x="72.698511" y="16.497192"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-13-0" x="76.546123" y="16.933202"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-14-0" x="80.77204" y="17.804129"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-15-0" x="82.859226" y="18.356044"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-16-0" x="84.901022" y="18.915209"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-17-0" x="90.097682" y="21.001997"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-18-0" x="93.932681" y="22.998008"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-19-0" x="96.1461" y="24.28806"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-20-0" x="99.682348" y="26.786525"/>
+
 </g>
 <path fill-rule="nonzero" fill="var(--accent-2)" fill-opacity="1" d="M 23.097656 67.773438 C 23.097656 42.617188 43.492188 22.222656 68.648438 22.222656 C 93.804688 22.222656 114.203125 42.617188 114.203125 67.773438 C 114.203125 92.933594 93.804688 113.328125 68.648438 113.328125 C 43.492188 113.328125 23.097656 92.933594 23.097656 67.773438 "/>
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg-surface)" stroke-opacity="1" stroke-miterlimit="4" d="M -0.000532858 0.00148632 C -0.000532858 25.330266 20.53387 45.864669 45.86265 45.864669 C 71.191429 45.864669 91.729765 25.330266 91.729765 0.00148632 C 91.729765 -25.331226 71.191429 -45.865629 45.86265 -45.865629 C 20.53387 -45.865629 -0.000532858 -25.331226 -0.000532858 0.00148632 Z M -0.000532858 0.00148632 " transform="matrix(0.993188, 0, 0, -0.993188, 23.098185, 67.774914)"/>
 <path fill-rule="nonzero" fill="var(--accent-3)" fill-opacity="1" d="M 41.320312 67.773438 C 41.320312 52.679688 53.554688 40.445312 68.648438 40.445312 C 83.742188 40.445312 95.980469 52.679688 95.980469 67.773438 C 95.980469 82.871094 83.742188 95.105469 68.648438 95.105469 C 53.554688 95.105469 41.320312 82.871094 41.320312 67.773438 "/>
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg-surface)" stroke-opacity="1" stroke-miterlimit="4" d="M 0.00190002 0.00148632 C 0.00190002 15.198754 12.320182 27.517036 27.51745 27.517036 C 42.714717 27.517036 55.036933 15.198754 55.036933 0.00148632 C 55.036933 -15.199714 42.714717 -27.517996 27.51745 -27.517996 C 12.320182 -27.517996 0.00190002 -15.199714 0.00190002 0.00148632 Z M 0.00190002 0.00148632 " transform="matrix(0.993188, 0, 0, -0.993188, 41.318425, 67.774914)"/>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-21-0" x="41.356266" y="49.631249"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-22-0" x="44.675899" y="45.502366"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-23-0" x="47.553662" y="42.759477"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-24-0" x="50.769308" y="40.414758"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-25-0" x="52.62806" y="39.219257"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-26-0" x="56.617301" y="37.218876"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-27-0" x="63.026644" y="35.533138"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-28-0" x="66.964834" y="35.136458"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-29-0" x="69.181532" y="35.056904"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-30-0" x="73.142764" y="35.343538"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-31-0" x="77.453003" y="36.293126"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-32-0" x="79.575149" y="36.965216"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-33-0" x="81.673061" y="37.675247"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-34-0" x="86.688464" y="40.452996"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-35-0" x="90.18985" y="43.186747"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-36-0" x="92.141267" y="44.975281"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-37-0" x="94.957055" y="48.379633"/>
+
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-38-0" x="51.427395" y="70.293739"/>
-<use xlink:href="#glyph-38-1" x="57.164051" y="70.293739"/>
-<use xlink:href="#glyph-38-2" x="61.581753" y="70.293739"/>
-<use xlink:href="#glyph-38-3" x="64.227607" y="70.293739"/>
-<use xlink:href="#glyph-38-4" x="68.645309" y="70.293739"/>
-<use xlink:href="#glyph-38-1" x="74.381965" y="70.293739"/>
-<use xlink:href="#glyph-38-2" x="78.799667" y="70.293739"/>
-<use xlink:href="#glyph-38-5" x="81.445521" y="70.293739"/>
+
+
+
+
+
+
+
+
+</g>
+<g class="zh-loc-labels" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="var(--fg)" text-anchor="middle">
+  <text x="68.5" y="24" font-size="8.8" text-anchor="middle" fill="var(--fg)" font-weight="600">应用软件</text>
+  <text x="68.5" y="43" font-size="8.8" text-anchor="middle" fill="var(--fg)" font-weight="600">系统软件</text>
+  <text x="68.5" y="72" font-size="9.8" text-anchor="middle" fill="var(--fg)" font-weight="600">硬件</text>
 </g>
 </svg>

@@ -43,15 +43,11 @@ The GPU hardware creates a new independent thread to execute a vertex, geometry,
 Consider the following Cg pixel shader program that implements the “environment mapping” rendering technique. For each pixel thread, this shader is passed five parameters, including 2D floating-point texture image coordinates needed to sample the surface color, and a 3D floating-point vector giving the reflection of the view direction off the surface. The other three “uniform” parameters do not vary from one pixel instance (thread) to the next. The shader looks up color in two texture images: a 2D texture access for the surface color, and a 3D texture access into a cube map (six images corresponding to the faces of a cube) to obtain the external world color corresponding to the reflection direction. Then the final four-component (red, green, blue, alpha) floating-point color is computed using a weighted average called a “lerp” or linear interpolation function.
 
 ```c
-void reflection(
-float2 texCoord : TEXCOORD0,
-float3 reflection_dir  : TEXCOORD1,
-out float4 color : COLOR,
-uniform float shiny,
-uniform sampler2D surfaceMap,
-uniform samplerCUBE envMap)
-// Fetch the surface color from a texture
-float4 surfaceColor = tex2D(surfaceMap, texCoord);
+void reflection(float2 texCoord : TEXCOORD0, float3 reflection_dir : TEXCOORD1,
+                out float4 color : COLOR, uniform float shiny, uniform sampler2D surfaceMap,
+                uniform samplerCUBE envMap)
+    // Fetch the surface color from a texture
+    float4 surfaceColor = tex2D(surfaceMap, texCoord);
 // Fetch reflected color by sampling a cube map
 float4 reflectedColor = texCUBE(envMap, reflection_dir);
 // Output is weighted average of the two colors
@@ -124,27 +120,21 @@ In Figure B.3.4, we launch a grid of n threads that assigns one thread to each e
 The text of a CUDA kernel is simply a C function for one sequential thread. Thus, it is generally straightforward to write and is typically simpler than writing parallel code for vector operations. Parallelism is determined clearly and explicitly by specifying the dimensions of a grid and its thread blocks when launching a kernel.
 
 ```c
-Computing y = ax
-              + y with a serial loop : void saxpy_serial(
-                                           int    n,
-                                           float  alpha,
-                                           float* x,
-                                           float* y) for (int i = 0; i < n; ++i)
-                                           y[i] = alpha * x[i] + y[i];
+Computing y =
+    ax + y with a serial loop : void saxpy_serial(int n, float alpha, float* x,
+                                                  float* y) for (int i = 0; i < n; ++i) y[i] =
+        alpha * x[i] + y[i];
 }
 // Invoke serial SAXPY kernel
 saxpy_serial(n, 2.0, x, y);
-Computing y
-    = ax
-      + y in parallel using CUDA : __global__ void saxpy_parallel(int    n,
-                                                              float  alpha,
-                                                              float* x,
-                                                              float* y) {
-  int i = blockIdx.x * blockDim.x + threadIdx.x;
-  if (i < n) y[i] = alpha * x[i] + y[i];
-  // Invoke parallel SAXPY kernel (256 threads per block)
-  int nblocks = (n + 255) / 256;
-  saxpy_parallel<<<nblocks, 256>>>(n, 2.0, x, y);
+Computing y = ax + y in parallel using CUDA : __global__ void saxpy_parallel(
+                                                  int n, float alpha, float* x, float* y) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n)
+        y[i] = alpha * x[i] + y[i];
+    // Invoke parallel SAXPY kernel (256 threads per block)
+    int nblocks = (n + 255) / 256;
+    saxpy_parallel<<<nblocks, 256>>>(n, 2.0, x, y);
 ```
 
 **FIGURE B.3.4 Sequential code (top) in C versus parallel code (bottom) in CUDA for SAXPY (see Chapter 6).** CUDA parallel threads replace the C serial loop—each thread computes the same result as one loop iteration. The parallel code computes n results with n threads organized in blocks of 256 threads.

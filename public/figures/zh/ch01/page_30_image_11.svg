@@ -103,18 +103,18 @@
 <use xlink:href="#glyph-1-0" x="12.604792" y="70.750478"/>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-0-2" x="60.984853" y="13.202723"/>
-<use xlink:href="#glyph-0-3" x="65.852726" y="13.202723"/>
-<use xlink:href="#glyph-0-4" x="68.505756" y="13.202723"/>
-<use xlink:href="#glyph-0-5" x="72.93544" y="13.202723"/>
-<use xlink:href="#glyph-0-6" x="79.572" y="13.202723"/>
-<use xlink:href="#glyph-0-7" x="84.001684" y="13.202723"/>
-<use xlink:href="#glyph-0-8" x="86.216527" y="13.202723"/>
-<use xlink:href="#glyph-0-9" x="90.646211" y="13.202723"/>
-<use xlink:href="#glyph-0-10" x="95.075895" y="13.202723"/>
-<use xlink:href="#glyph-0-10" x="97.290737" y="13.202723"/>
-<use xlink:href="#glyph-0-6" x="99.50558" y="13.202723"/>
-<use xlink:href="#glyph-0-3" x="103.935264" y="13.202723"/>
+
+
+
+
+
+
+
+
+
+
+
+
 </g>
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--fg)" stroke-opacity="1" stroke-dasharray="4 2" stroke-miterlimit="4" d="M 0.0000248023 -0.000656968 L 18.937379 18.936697 " transform="matrix(0.995882, 0, 0, -0.995882, 24.261694, 105.718096)"/>
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="4" d="M -0.00148086 0.00113196 L 18.939795 18.938486 " transform="matrix(0.995882, 0, 0, -0.995882, 107.247569, 38.360502)"/>
@@ -153,5 +153,8 @@
 </g>
 <g fill="var(--fg)" fill-opacity="1">
 <use xlink:href="#glyph-1-1" x="12.604792" y="87.198071"/>
+</g>
+<g class="zh-loc-labels" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="var(--fg)" text-anchor="middle">
+  <text x="84" y="14" font-size="9.2">帧缓冲器</text>
 </g>
 </svg>

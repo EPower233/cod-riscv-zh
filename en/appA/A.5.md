@@ -244,22 +244,22 @@ FIGURE A.5.14 The symbol commonly used to represent an ALU, as shown in Figure A
 
 ```verilog
 module RISCVALU (ALUctl, A, B, ALUOut, Zero);
-input [3:0] ALUctl;
-input [31:0] A,B;
-output reg [31:0] ALUOut;
-output Zero;
-assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0
-always @(ALUctl, A, B) begin //reevaluate if these change
-case (ALUctl)
-0: ALUOut <= A & B;
-1: ALUOut <= A | B;
-2: ALUOut <= A + B;
-6: ALUOut <= A - B;
-7: ALUOut <= A < B ? 1 : 0;
-12: ALUOut <= ~(A | B); // result is nor
-default: ALUOut <= 0;
-endcase
-end
+    input [3:0] ALUctl;
+    input [31:0] A,B;
+    output reg [31:0] ALUOut;
+    output Zero;
+    assign Zero = (ALUOut==0); //Zero is true if ALUOut is 0
+    always @(ALUctl, A, B) begin //reevaluate if these change
+        case (ALUctl)
+            0: ALUOut <= A & B;
+            1: ALUOut <= A | B;
+            2: ALUOut <= A + B;
+            6: ALUOut <= A - B;
+            7: ALUOut <= A < B ? 1 : 0;
+            12: ALUOut <= ~(A | B); // result is nor
+            default: ALUOut <= 0;
+        endcase
+    end
 endmodule
 ```
 
@@ -271,16 +271,16 @@ Figure A.5.15 shows how a combinational RISC-V ALU might be specified in Verilog
 
 ```verilog
 module ALUControl (ALUOp, FuncCode, ALUCtl);
-input [1:0] ALUOp;
-input [5:0] FuncCode;
-output [3:0] reg ALUCtl;
-always case (FuncCode)
-32: ALUOp<=2; // add
-34: ALUOp<=6; // subtract
-36: ALUOp<=0; // and
-37: ALUOp<=1; // or
-default: ALUOp<=15; // should not happen
-endcase
+    input [1:0] ALUOp;
+    input [5:0] FuncCode;
+    output [3:0] reg ALUCtl;
+    always case (FuncCode)
+        32: ALUOp<=2; // add
+        34: ALUOp<=6; // subtract
+        36: ALUOp<=0; // and
+        37: ALUOp<=1; // or
+        default: ALUOp<=15; // should not happen
+    endcase
 endmodule
 ```
 
@@ -297,18 +297,18 @@ The next question is, “How quickly can this ALU add two 32-bit operands?” We
 
 ```verilog
 module ALUControl (ALUOp, FuncCode, ALUCtl);
-input [1:0] ALUOp;
-input [5:0] FuncCode;
-output [3:0] reg ALUCtl;
-always case(FuncCode)
-32: ALUOp<=2; // add
-34: ALUOp<=6; // subtract
-36: ALUOp<=0; // and
-37: ALUOp<=1; // or
-39: ALUOp<=12; // nor
-42: ALUOp<=7; // slt
-default: ALUOp<=15; // should not happen
-endcase
+    input [1:0] ALUOp;
+    input [5:0] FuncCode;
+    output [3:0] reg ALUCtl;
+    always case(FuncCode)
+        32: ALUOp<=2; // add
+        34: ALUOp<=6; // subtract
+        36: ALUOp<=0; // and
+        37: ALUOp<=1; // or
+        39: ALUOp<=12; // nor
+        42: ALUOp<=7; // slt
+        default: ALUOp<=15; // should not happen
+    endcase
 endmodule
 ```
 

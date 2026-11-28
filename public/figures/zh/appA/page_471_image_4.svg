@@ -403,31 +403,31 @@
 <path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="4" d="M 0.00185282 0.00145336 L -12.22646 0.00145336 " transform="matrix(0.99826, 0, 0, -0.99826, 34.857525, 51.399888)"/>
 <path fill-rule="nonzero" fill="var(--fg)" fill-opacity="1" d="M 36.332031 50.761719 C 35.300781 50.449219 34.628906 50.160156 33.800781 49.832031 L 33.800781 52.976562 C 34.097656 52.835938 35.300781 52.359375 36.332031 52.046875 C 37.4375 51.714844 38.4375 51.484375 39.085938 51.402344 C 38.4375 51.320312 37.4375 51.09375 36.332031 50.761719 "/>
 <g fill="var(--accent-1)" fill-opacity="1">
-<use xlink:href="#glyph-0-2" x="188.367992" y="114.945002"/>
-<use xlink:href="#glyph-0-0" x="194.133939" y="114.945002"/>
-<use xlink:href="#glyph-0-3" x="198.574198" y="114.945002"/>
-<use xlink:href="#glyph-0-3" x="201.233562" y="114.945002"/>
+
+
+
+
 </g>
 <g fill="var(--accent-1)" fill-opacity="1">
-<use xlink:href="#glyph-0-4" x="204.140494" y="114.945002"/>
-<use xlink:href="#glyph-0-19" x="208.133532" y="114.945002"/>
-<use xlink:href="#glyph-0-20" x="210.792896" y="114.945002"/>
-<use xlink:href="#glyph-0-21" x="212.565805" y="114.945002"/>
-<use xlink:href="#glyph-0-21" x="217.006064" y="114.945002"/>
-<use xlink:href="#glyph-0-22" x="221.446322" y="114.945002"/>
-<use xlink:href="#glyph-0-0" x="225.439361" y="114.945002"/>
-<use xlink:href="#glyph-0-23" x="229.87962" y="114.945002"/>
-<use xlink:href="#glyph-0-24" x="234.319878" y="114.945002"/>
-<use xlink:href="#glyph-0-0" x="238.760137" y="114.945002"/>
-<use xlink:href="#glyph-0-25" x="243.200396" y="114.945002"/>
-<use xlink:href="#glyph-0-11" x="247.640655" y="114.945002"/>
-<use xlink:href="#glyph-0-26" x="249.860784" y="114.945002"/>
-<use xlink:href="#glyph-0-6" x="254.301043" y="114.945002"/>
-<use xlink:href="#glyph-0-27" x="258.741302" y="114.945002"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </g>
 <g clip-path="url(#clip-0)">
 <g fill="var(--accent-1)" fill-opacity="1">
-<use xlink:href="#glyph-0-28" x="260.51441" y="114.945002"/>
+
 </g>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
@@ -938,5 +938,8 @@
 <use xlink:href="#glyph-1-10" x="90.847911" y="430.724466"/>
 <use xlink:href="#glyph-1-12" x="95.288169" y="430.724466"/>
 </g>
+</g>
+<g class="zh-loc-labels" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="var(--fg)" text-anchor="middle">
+  <text x="224" y="116" font-size="8.2">先行进位单元</text>
 </g>
 </svg>

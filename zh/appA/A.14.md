@@ -65,23 +65,23 @@ A.18 [5] <A.3> 下面的 Verilog 模块实现了什么功能：
 
 ```verilog
 module FUNC1 (IO, I1, S, out);
-input IO, I1;
-input S;
-output out;
-out = S ? I1 : IO;
+    input IO, I1;
+    input S;
+    output out;
+    out = S ? I1 : IO;
 endmodule
 
 module FUNC2(out, ctl, clk, reset);
-output [7:0] out;
-input ctl, clk, reset;
-reg [7:0] out;
-always @(posedge clk) if (reset) begin
-out <= 8'b0 ;
-end else if (ctl) begin
-out <= out + 1;
-end else begin
-out <= out - 1;
-end
+    output [7:0] out;
+    input ctl, clk, reset;
+    reg [7:0] out;
+    always @(posedge clk) if (reset) begin
+        out <= 8'b0 ;
+    end else if (ctl) begin
+        out <= out + 1;
+    end else begin
+        out <= out - 1;
+    end
 endmodule
 ```
 

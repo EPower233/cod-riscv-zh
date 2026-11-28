@@ -6,6 +6,7 @@ import readableTables from './readable-tables.mts'
 import alertTitleInline from './alert-title-inline.mts'
 import headingLinks from './heading-links.mts'
 import settings from './book-settings.json'
+import riscvGrammar from './riscv-tmLanguage.json'
 
 const base = process.env.PAGES_BASE_PATH || '/'
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -18,6 +19,7 @@ export const common: UserConfig = {
   markdown: {
     math: true,
     lineNumbers: true,
+    languages: [riscvGrammar as any],
     config(md) {
       md.use(footnote)
       md.use(htmlTableInline)

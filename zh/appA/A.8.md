@@ -69,12 +69,12 @@
 
 ```verilog
 module DFF(clock,D,Q,Qbar);
-input clock, D;
-output reg Q;
-output Qbar;
-assign Qbar= ~ Q;
-always @(posedge clock)
-Q=D;
+    input clock, D;
+    output reg Q;
+    output Qbar;
+    assign Qbar= ~ Q;
+    always @(posedge clock)
+    Q=D;
 endmodule
 ```
 
@@ -146,18 +146,22 @@ always @(posedge clock) A <= b;
 在本章和第 4 章的 Verilog 部分中，我们假设都使用正边沿触发设计。图 A-8-11 给出了 RISC-V 寄存器堆的 Verilog 规范，假设有两次读操作和一次写操作，只有写操作需要时钟。
 
 ```verilog
-module registerfile (Readl,Read2,WriteReg,WriteData,RegWrite,
-Datal,Data2,clock);
-input [5:0] Read1,Read2,WriteReg; //the register numbersto read or write
-input [31:0] WriteData; // data to writeinput RegWrite, // the write control
-clock; // the clock to trigger writeoutput [31:0] Datal, Data2; // the register values read
-reg [31:0]RF [31:0]; // 32 registers each 32 bits longassign Datal = RF[Read1];
-assign Data2 = RF[Read2];
-always begin
-// write the register with new value if Regwrite ishigh
-@(posedge clock) if (RegWrite) RF[WriteReg] <=
-WriteData;
-endendmodule
+module registerfile (Read1,Read2,WriteReg,WriteData,RegWrite,
+    Data1,Data2,clock);
+    input [5:0] Read1,Read2,WriteReg; // the register numbers to read or write
+    input [31:0] WriteData; // data to write
+    input RegWrite, // the write control
+    clock; // the clock to trigger write
+    output [31:0] Data1, Data2; // the register values read
+    reg [31:0]RF [31:0]; // 32 registers each 32 bits long
+    assign Data1 = RF[Read1];
+    assign Data2 = RF[Read2];
+    always begin
+        // write the register with new value if RegWrite is high
+        @(posedge clock) if (RegWrite) RF[WriteReg] <=
+        WriteData;
+    end
+endmodule
 ```
 
 图 A-8-11 用行为级 Verilog 描述的 RISC-V 寄存器堆。这个寄存器堆在时钟上升沿写入自我检测在图 A-8-11 中寄存器堆的 Verilog 代码中，与正在被读的寄存器对应的输出端口使用的是连续赋值，而正在被写的寄存器在 always 块中赋值。以下哪个原因是正确的?

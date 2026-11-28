@@ -136,13 +136,13 @@
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="4" d="M 157.596509 299.682923 L 85.709825 299.682923 L 85.709825 173.879267 L 157.596509 173.879267 Z M 157.596509 299.682923 " transform="matrix(0.996903, 0, 0, -0.996903, -47.139708, 306.743135)"/>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="59.091688" y="73.703563"/>
-<use xlink:href="#glyph-0-1" x="64.840732" y="73.703563"/>
-<use xlink:href="#glyph-0-2" x="69.267973" y="73.703563"/>
-<use xlink:href="#glyph-0-3" x="73.249305" y="73.703563"/>
-<use xlink:href="#glyph-0-4" x="77.676547" y="73.703563"/>
-<use xlink:href="#glyph-0-1" x="82.103788" y="73.703563"/>
-<use xlink:href="#glyph-0-5" x="86.53103" y="73.703563"/>
+
+
+
+
+
+
+
 </g>
 <g clip-path="url(#clip-1)">
 <path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--fg)" stroke-opacity="1" stroke-miterlimit="4" d="M -0.000216013 0.000195416 L 26.95827 0.000195416 " transform="matrix(0.996903, 0, 0, -0.996903, 6.340059, 70.695507)"/>
@@ -231,23 +231,27 @@
 <use xlink:href="#glyph-0-15" x="138.715529" y="123.510938"/>
 </g>
 <g fill="var(--fg)" fill-opacity="1">
-<use xlink:href="#glyph-2-0" x="45.926087" y="146.719941"/>
-<use xlink:href="#glyph-2-1" x="49.957192" y="146.719941"/>
-<use xlink:href="#glyph-2-2" x="52.196695" y="146.719941"/>
-<use xlink:href="#glyph-2-3" x="54.436198" y="146.719941"/>
-<use xlink:href="#glyph-2-2" x="58.616604" y="146.719941"/>
-<use xlink:href="#glyph-2-4" x="60.856107" y="146.719941"/>
-<use xlink:href="#glyph-2-5" x="65.335113" y="146.719941"/>
-<use xlink:href="#glyph-2-6" x="66.977416" y="146.719941"/>
-<use xlink:href="#glyph-2-7" x="71.008521" y="146.719941"/>
-<use xlink:href="#glyph-2-8" x="72.800124" y="146.719941"/>
-<use xlink:href="#glyph-2-2" x="75.188927" y="146.719941"/>
-<use xlink:href="#glyph-2-9" x="77.42843" y="146.719941"/>
-<use xlink:href="#glyph-2-10" x="81.459536" y="146.719941"/>
-<use xlink:href="#glyph-2-11" x="85.490641" y="146.719941"/>
-<use xlink:href="#glyph-2-12" x="89.073846" y="146.719941"/>
-<use xlink:href="#glyph-2-9" x="93.104952" y="146.719941"/>
-<use xlink:href="#glyph-2-10" x="97.136057" y="146.719941"/>
-<use xlink:href="#glyph-2-13" x="101.167163" y="146.719941"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</g>
+<g class="zh-loc-labels" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="var(--fg)" text-anchor="middle">
+  <text x="74" y="75" font-size="9.5">译码器</text>
+  <text x="75" y="148" font-size="8.5">a. 3位译码器</text>
 </g>
 </svg>
