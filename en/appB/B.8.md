@@ -19,15 +19,16 @@ One of the most common representations for general unstructured sparse matrices 
 ![](/figures/en/appB/page_967_image_2.svg)
 
 ```c
-float multiply_row(unsigned int rowsize,
-                   unsigned int* Aj, // column indices for row
-                   float* Av,        // nonzero entries for row
-                   float* x)         // the RHS vector
+float multiply_row(unsigned int  rowsize,
+                   unsigned int* Aj,  // column indices for row
+                   float*        Av,  // nonzero entries for row
+                   float*        x)   // the RHS vector
 {
-    float sum = 0;
-    for (unsigned int column = 0; column < rowsize; ++column)
-        sum += Av[column] * x[Aj[column]];
-    return sum;
+  float sum = 0;
+  for (unsigned int column = 0; column < rowsize; ++column) {
+    sum += Av[column] * x[Aj[column]];
+  }
+  return sum;
 }
 ```
 
@@ -38,27 +39,37 @@ Given a matrix A in CSR form and a vector $x,$ we can compute a single row of th
 This algorithm can be translated into a parallel CUDA kernel quite easily. We simply spread the loop in `csrmul_serial()` over many parallel threads. Each thread will compute exactly one row of the output vector y. The code for this kernel is shown in Figure B.8.4. Note that it looks extremely similar to the serial loop used in the csrmul\_serial() procedure. There are really only two points of difference. First, the row index for each thread is computed from the block and thread indices assigned to each thread, eliminating the for-loop. Second, we have a conditional that only evaluates a row product if the row index is within the bounds of the matrix (this is necessary since the number of rows n need not be a multiple of the block size used in launching the kernel).
 
 ```c
-void csrmul_serial(unsigned int* Ap, unsigned int* Aj, float* Av, unsigned int num_rows,
-                   float* x, float* y) {
-    for (unsigned int row = 0; row < num_rows; ++row) {
-        unsigned int row_begin = Ap[row];
-        unsigned int row_end = Ap[row + 1];
-        y[row] = multiply_row(row_end - row_begin, Aj + row_begin, Av + row_begin, x);
-    }
+void csrmul_serial(unsigned int* Ap,
+                   unsigned int* Aj,
+                   float*        Av,
+                   unsigned int  num_rows,
+                   float*        x,
+                   float*        y) {
+  for (unsigned int row = 0; row < num_rows; ++row) {
+    unsigned int row_begin = Ap[row];
+    unsigned int row_end   = Ap[row + 1];
+    y[row]
+        = multiply_row(row_end - row_begin, Aj + row_begin, Av + row_begin, x);
+  }
 }
 ```
 
 **FIGURE B.8.3 Serial code for sparse matrix-vector multiply.**
 
 ```c
-__global__ void csrmul_kernel(unsigned int* Ap, unsigned int* Aj, float* Av,
-                              unsigned int num_rows, float* x, float* y) {
-    unsigned int row = blockIdx.x * blockDim.x + threadIdx.x;
-    if (row < num_rows) {
-        unsigned int row_begin = Ap[row];
-        unsigned int row_end = Ap[row + 1];
-        y[row] = multiply_row(row_end - row_begin, Aj + row_begin, Av + row_begin, x);
-    }
+__global__ void csrmul_kernel(unsigned int* Ap,
+                              unsigned int* Aj,
+                              float*        Av,
+                              unsigned int  num_rows,
+                              float*        x,
+                              float*        y) {
+  unsigned int row = blockIdx.x * blockDim.x + threadIdx.x;
+  if (row < num_rows) {
+    unsigned int row_begin = Ap[row];
+    unsigned int row_end   = Ap[row + 1];
+    y[row]
+        = multiply_row(row_end - row_begin, Aj + row_begin, Av + row_begin, x);
+  }
 }
 ```
 
@@ -67,8 +78,8 @@ __global__ void csrmul_kernel(unsigned int* Ap, unsigned int* Aj, float* Av,
 Assuming that the matrix data structures have already been copied to the GPU device memory, launching this kernel will look like:
 
 ```c
-unsigned int blocksize = 128; // or any size up to 512
-unsigned int nblocks = (num_rows + blocksize - 1) / blocksize;
+unsigned int blocksize = 128;  // or any size up to 512
+unsigned int nblocks   = (num_rows + blocksize - 1) / blocksize;
 csrmul_kernel<<<nblocks, blocksize>>>(Ap, Aj, Av, num_rows, x, y);
 ```
 
@@ -87,32 +98,36 @@ In the context of sparse matrix multiplication, we observe that several rows of 
 Because the Tesla architecture provides an explicitly managed on-chip shared memory, rather than an implicitly active hardware cache, it is fairly common to add this sort of optimization. Although this can impose some additional development burden on the programmer, it is relatively minor, and the potential performance benefits can be substantial. In the example shown above, even this fairly simple use of shared memory returns a roughly 20% performance improvement on representative matrices derived from 3D surface meshes. The availability of an explicitly managed memory in lieu of an implicit cache also has the advantage that caching and prefetching policies can be specifically tailored to the application needs.
 
 ```cpp
-__global__ void csrmul_cached(unsigned int* Ap, unsigned int* Aj, float* Av,
-                              unsigned int num_rows, const float* x, float* y) {
-    // Cache the rows of x[] corresponding to this block.
-    __shared__ float cache[blocksize];
-    unsigned int block_begin = blockIdx.x * blockDim.x;
-    unsigned int block_end = block_begin + blockDim.x;
-    unsigned int row = block_begin + threadIdx.x;
-    // Fetch and cache our window of x[].
-    if (row < num_rows)
-        cache[threadIdx.x] = x[row];
-    __syncthreads();
-    if (row < num_rows) {
-        unsigned int row_begin = Ap[row];
-        unsigned int row_end = Ap[row + 1];
-        float sum = 0, x_j;
-        for (unsigned int col = row_begin; col < row_end; ++col) {
-            unsigned int j = Aj[col];
-            // Fetch x_j from our cache when possible
-            if (j >= block_begin && j < block_end)
-                x_j = cache[j - block_begin];
-            else
-                x_j = x[j];
-            sum += Av[col] * x_j;
-        }
-        y[row] = sum;
+__global__ void csrmul_cached(unsigned int* Ap,
+                              unsigned int* Aj,
+                              float*        Av,
+                              unsigned int  num_rows,
+                              const float*  x,
+                              float*        y) {
+  // Cache the rows of x[] corresponding to this block.
+  __shared__ float cache[blocksize];
+  unsigned int     block_begin = blockIdx.x * blockDim.x;
+  unsigned int     block_end   = block_begin + blockDim.x;
+  unsigned int     row         = block_begin + threadIdx.x;
+  // Fetch and cache our window of x[].
+  if (row < num_rows) { cache[threadIdx.x] = x[row]; }
+  __syncthreads();
+  if (row < num_rows) {
+    unsigned int row_begin = Ap[row];
+    unsigned int row_end   = Ap[row + 1];
+    float        sum       = 0, x_j;
+    for (unsigned int col = row_begin; col < row_end; ++col) {
+      unsigned int j = Aj[col];
+      // Fetch x_j from our cache when possible
+      if (j >= block_begin && j < block_end) {
+        x_j = cache[j - block_begin];
+      } else {
+        x_j = x[j];
+      }
+      sum += Av[col] * x_j;
     }
+    y[row] = sum;
+  }
 }
 ```
 
@@ -153,26 +168,25 @@ The serial implementation of this operation is extremely simple. It is simply a 
 At first glance, it might appear that this operation is inherently serial. However, it can actually be implemented in parallel efficiently. The key observation is that **FIGURE B.8.6 Template for serial plus-scan.**
 
 ```cpp
-template <class T> __host__ T plus_scan(T* x, unsigned int n) {
-    for (unsigned int i = 1; i < n; ++i)
-        x[i] = x[i - 1] + x[i];
+template <class T>
+__host__ T plus_scan(T* x, unsigned int n) {
+  for (unsigned int i = 1; i < n; ++i) { x[i] = x[i - 1] + x[i]; }
 }
 ```
 
 ```cpp
-template <class T> __device__ T plus_scan(T* x) {
-    unsigned int i = threadIdx.x;
-    unsigned int n = blockDim.x;
-    for (unsigned int offset = 1; offset < n; offset *= 2) {
-        T t;
-        if (i >= offset)
-            t = x[i - offset];
-        __syncthreads();
-        if (i >= offset)
-            x[i] = t + x[i];
-        __syncthreads();
-    }
-    return x[i];
+template <class T>
+__device__ T plus_scan(T* x) {
+  unsigned int i = threadIdx.x;
+  unsigned int n = blockDim.x;
+  for (unsigned int offset = 1; offset < n; offset *= 2) {
+    T t;
+    if (i >= offset) { t = x[i - offset]; }
+    __syncthreads();
+    if (i >= offset) { x[i] = t + x[i]; }
+    __syncthreads();
+  }
+  return x[i];
 }
 ```
 
@@ -202,25 +216,23 @@ At the end of this loop, thread 0 holds the sum of all the values loaded by this
 
 ```cpp
 __global__ void plus_reduce(int* input, unsigned int N, int* total) {
-    unsigned int tid = threadIdx.x;
-    unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
-    // Each block loads its elements into shared memory, padding
-    // with 0 if N is not a multiple of blocksize
-    __shared__ int x[blocksize];
-    x[tid] = (i < N) ? input[i] : 0;
+  unsigned int tid = threadIdx.x;
+  unsigned int i   = blockIdx.x * blockDim.x + threadIdx.x;
+  // Each block loads its elements into shared memory, padding
+  // with 0 if N is not a multiple of blocksize
+  __shared__ int x[blocksize];
+  x[tid] = (i < N) ? input[i] : 0;
+  __syncthreads();
+  // Every thread now holds 1 input value in x[]
+  //
+  // Build summation tree over elements.
+  for (int s = blockDim.x / 2; s > 0; s = s / 2) {
+    if (tid < s) { x[tid] += x[tid + s]; }
     __syncthreads();
-    // Every thread now holds 1 input value in x[]
-    //
-    // Build summation tree over elements.
-    for (int s = blockDim.x / 2; s > 0; s = s / 2) {
-        if (tid < s)
-            x[tid] += x[tid + s];
-        __syncthreads();
-    }
-    // Thread 0 now holds the sum of all input values
-    // to this block. Have it add that sum to the running total
-    if (tid == 0)
-        atomicAdd(total, x[tid]);
+  }
+  // Thread 0 now holds the sum of all input values
+  // to this block. Have it add that sum to the running total
+  if (tid == 0) { atomicAdd(total, x[tid]); }
 }
 ```
 
@@ -236,10 +248,10 @@ This is a fairly simple implementation of radix sort. It assumes the availabilit
 
 ```c
 __device__ void radix_sort(unsigned int* values) {
-    for (int bit = 0; bit < 32; ++bit) {
-        partition_by_bit(values, bit);
-        __syncthreads();
-    }
+  for (int bit = 0; bit < 32; ++bit) {
+    partition_by_bit(values, bit);
+    __syncthreads();
+  }
 }
 ```
 
@@ -247,23 +259,24 @@ FIGURE B.8.10 CUDA code for radix sort.
 
 ```cpp
 __device__ void partition_by_bit(unsigned int* values, unsigned int bit) {
-    unsigned int i = threadIdx.x;
-    unsigned int size = blockDim.x;
-    unsigned int x_i = values[i];
-    unsigned int p_i = (x_i >> bit) & 1;
-    values[i] = p_i;
-    __syncthreads();
-    // Compute number of T bits up to and including p_i.
-    // Record the total number of F bits as well.
-    unsigned int T_before = plus_scan(values);
-    unsigned int T_total = values[size - 1];
-    unsigned int F_total = size - T_total;
-    __syncthreads();
-    // Write every x_i to its proper place
-    if (p_i)
-        values[T_before - 1 + F_total] = x_i;
-    else
-        values[i - T_before] = x_i;
+  unsigned int i    = threadIdx.x;
+  unsigned int size = blockDim.x;
+  unsigned int x_i  = values[i];
+  unsigned int p_i  = (x_i >> bit) & 1;
+  values[i]         = p_i;
+  __syncthreads();
+  // Compute number of T bits up to and including p_i.
+  // Record the total number of F bits as well.
+  unsigned int T_before = plus_scan(values);
+  unsigned int T_total  = values[size - 1];
+  unsigned int F_total  = size - T_total;
+  __syncthreads();
+  // Write every x_i to its proper place
+  if (p_i) {
+    values[T_before - 1 + F_total] = x_i;
+  } else {
+    values[i - T_before] = x_i;
+  }
 }
 ```
 
@@ -304,14 +317,14 @@ The code for the serial and parallel versions is shown in Figure B.8.12 and Figu
 
 ```c
 void accel_on_all_bodies() {
-    int i, j;
-    float3 acc(0.0f, 0.0f, 0.0f);
-    for (i = 0; i < N; i++) {
-        for (j = 0; j < N; j++) {
-            acc = body_body_interaction(acc, body[i], body[j]);
-        }
-        accel[i] = acc;
+  int    i, j;
+  float3 acc(0.0f, 0.0f, 0.0f);
+  for (i = 0; i < N; i++) {
+    for (j = 0; j < N; j++) {
+      acc = body_body_interaction(acc, body[i], body[j]);
     }
+    accel[i] = acc;
+  }
 }
 ```
 
@@ -319,13 +332,13 @@ void accel_on_all_bodies() {
 
 ```cpp
 __global__ void accel_on_one_body() {
-    int i = threadIdx.x + blockDim.x * blockIdx.x;
-    int j;
-    float3 acc(0.0f, 0.0f, 0.0f);
-    for (j = 0; j < N; j++) {
-        acc = body_body_interaction(acc, body[i], body[j]);
-    }
-    accel[i] = acc;
+  int    i = threadIdx.x + blockDim.x * blockIdx.x;
+  int    j;
+  float3 acc(0.0f, 0.0f, 0.0f);
+  for (j = 0; j < N; j++) {
+    acc = body_body_interaction(acc, body[i], body[j]);
+  }
+  accel[i] = acc;
 }
 ```
 

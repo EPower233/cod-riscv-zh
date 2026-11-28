@@ -189,10 +189,10 @@ FIGURE D.52 Classes of VAX instructions with examples. The asterisk stands for m
 
 ```c
 swap(int v[], int k) {
-    int temp;
-    temp = v[k];
-    v[k] = v[k + 1];
-    v[k + 1] = temp;
+  int temp;
+  temp     = v[k];
+  v[k]     = v[k + 1];
+  v[k + 1] = temp;
 }
 ```
 
@@ -225,8 +225,8 @@ In contrast to MIPS, VAX parameters are normally allocated to memory, so this st
 The remaining lines of C code in swap are
 
 ```c
-temp = v[k];
-v[k] = v[k + 1];
+temp     = v[k];
+v[k]     = v[k + 1];
 v[k + 1] = temp;
 ```
 
@@ -324,12 +324,10 @@ It also takes just one instruction to increment i, the last part of the for: inc
 
 ```c
 sort(int v[], int n) {
-    int i, j;
-    for (i = 0; i < n; i = i + 1) {
-        for (j = i - 1; j >= 0 && v[j] > v[j + 1]; j = j - 1) {
-            swap(v, j);
-        }
-    }
+  int i, j;
+  for (i = 0; i < n; i = i + 1) {
+    for (j = i - 1; j >= 0 && v[j] > v[j + 1]; j = j - 1) { swap(v, j); }
+  }
 }
 ```
 
