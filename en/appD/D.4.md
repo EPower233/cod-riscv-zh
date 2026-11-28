@@ -233,8 +233,8 @@ v[k + 1] = temp;
 Since this program uses v[ ] and k several times, to make the programs run faster the VAX compiler first moves both parameters into registers:
 
 ```asm
-movl r2, 4(ap)  ; r2 = v[]
-movl r1, 8(ap)  ; r1 = k
+movl    r2,  4(ap)  ; r2 = v[]
+movl    r1,  8(ap)  ; r1 = k
 ```
 
 Note that we follow the VAX convention of using a semicolon to start a comment; the MIPS comment symbol # represents a constant operand in VAX assembly language.
@@ -296,8 +296,8 @@ We show the longer example of the sort procedure. Figure D.55 shows the C versio
 The two parameters of the procedure sort, v and n, are found in the stack in locations 4(ap) and 8(ap), respectively. The two local variables are assigned to registers: i to r6 and j to r4. Because the two parameters are referenced frequently in the code, the VMS C compiler copies the address of these parameters into registers upon entering the procedure:
 
 ```asm
-moval r7, 8(ap)  ; move address of n into r7
-moval r5, 4(ap)  ; move address of v into r5
+moval   r7,  8(ap)  ; move address of n into r7
+moval   r5,  4(ap)  ; move address of v into r5
 ```
 
 It would seem that moving the value of the operand to a register would be more useful than its address, but once again we bow to the decision of the VMS C compiler. Apparently the compiler cannot be sure that v and n don’t overlap in memory.
@@ -336,8 +336,9 @@ FIGURE D.55 A C procedure that performs a bubble sort on the array v.
 The loop should be exited if i < n is false, or said another way, exit the loop if i ≥ n. This test takes two instructions:
 
 ```asm
-for1tst: cmpl r6, (r7)  ; compare r6 and memory[r7] (i < n)
-         bgeq exit1     ; go to exit1 if r6 ≥ mem[r7] (i ≥ n)
+for1tst:
+    cmpl    r6,  (r7)  ; compare r6 and memory[r7] (i < n)
+    bgeq    exit1      ; go to exit1 if r6 ≥ mem[r7] (i ≥ n)
 ```
 
 Note that cmpl sets the condition codes for use by the conditional branch instruction bgeq.
@@ -352,12 +353,13 @@ exit1:
 The skeleton code of the first for loop is then
 
 ```asm
-         clrl r6        ; i = 0
-for1tst: cmpl r6, (r7)  ; compare r6 and memory[r7] (i : n)
-         bgeq exit1     ; go to exit1 if r6 mem[r7](i n)
-         (body of first for loop)
-         incl r6        ; i = i + 1
-         brb  for1tst   ; branch to test of outer loop
+    clrl    r6         ; i = 0
+for1tst:
+    cmpl    r6,  (r7)  ; compare r6 and memory[r7] (i : n)
+    bgeq    exit1      ; go to exit1 if r6 mem[r7](i n)
+    (body of first for loop)
+    incl    r6         ; i = i + 1
+    brb     for1tst    ; branch to test of outer loop
 exit1:
 ```
 
@@ -390,8 +392,8 @@ Notice that there is no explicit comparison. The lack of comparison is a benefit
 The second test exits if v [j] > v[j+1] is false, or exits if $\textsf{V} \left[ \textsf{j} \right] \leq \textsf{V} \left[ \textsf{j} { + } 1 \right]$ First we load v and put j+1 into registers:
 
 ```asm
-movl r3, (r5)     ; r3 = Memory [r5] (r3 = v)
-addl3 r2, r4, #1  ; r2 = r4 + 1 (r2 = j + 1)
+movl    r3,  (r5)     ; r3 = Memory [r5] (r3 = v)
+addl3   r2,  r4,  #1  ; r2 = r4 + 1 (r2 = j + 1)
 ```
 
 Register indirect addressing is used to get the operand pointed to by r5.
@@ -399,8 +401,8 @@ Register indirect addressing is used to get the operand pointed to by r5.
 Once again the index addressing mode means we can use indices without converting to the byte address, so the two instructions for v [j] ≤ v [j + 1] are
 
 ```asm
-cmpl (r3)[r4], (r3)[r2]  ; v[r4] : v[r2] (v[j] : v[ j + 1 ])
-bleq exit2               ; go to exit2 if v [j] ≤ v[ j + 1 ]
+cmpl    (r3)[r4],  (r3)[r2]  ; v[r4] : v[r2] (v[j] : v[ j + 1 ])
+bleq    exit2                ; go to exit2 if v [j] ≤ v[ j + 1 ]
 ```
 
 The bottom of the loop jumps back to the full loop test:
@@ -412,15 +414,16 @@ brb for2tst # jump to test of inner loop
 Combining the pieces, the second for loop looks like this:
 
 ```asm
-         subl3 r4, r6, #1            ; j = i – 1
-for2tst: blss  exit2                 ; go to exit2 if r4 < 0 (j < 0)
-         movl  r3, (r5)              ; r3 = Memory [r5] (r3 = v)
-         addl3 r2, r4, #1            ; r2 = r4 + 1(r2 = j + 1)
-         cmpl  (r3) [r4], (r3) [r2]  ; v [r4] : v [r2]
-         bleq  exit2                 ; go to exit2 if v[j] ≤ v[j + 1]
-         (body of second for loop)...
-         decl  r4                    ; j = j – 1
-         brb   for2tst               ; jump to test of inner loop exit2:
+    subl3   r4,         r6,  #1    ; j = i – 1
+for2tst:
+    blss    exit2                  ; go to exit2 if r4 < 0 (j < 0)
+    movl    r3,         (r5)       ; r3 = Memory [r5] (r3 = v)
+    addl3   r2,         r4,  #1    ; r2 = r4 + 1(r2 = j + 1)
+    cmpl    (r3) [r4],  (r3) [r2]  ; v [r4] : v [r2]
+    bleq    exit2                  ; go to exit2 if v[j] ≤ v[j + 1]
+    (body of second for loop)...
+    decl    r4                     ; j = j – 1
+    brb     for2tst                ; jump to test of inner loop exit2:
 ```
 
 Notice that the instruction blss (at the top of the loop) is testing the condition codes based on the new value of r4 (j), set either by the subl3 before entering the loop or by the decl at the bottom of the loop.
